@@ -1,0 +1,11 @@
+{
+  "name": "Kochi Ground Report",
+  "short_name": "Ground Report",
+  "description": "Report cracks, tilting or flooding in Kochi. No name or phone number is collected.",
+  "start_url": "/report",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A1016",
+  "theme_color": "#0A1016",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

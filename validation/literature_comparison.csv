@@ -1,0 +1,5 @@
+study,data,their result for Kochi,this study
+"Pooja et al. 2021, Applied Geomatics","Sentinel-1A PS-InSAR, Cochin airport","-21.83 to +23.61 mm/yr, mostly sinking","airport -11.3 to 6.6 mm/yr (vertical), 74% sinking"
+"Shastri et al. 2025, Natural Hazards",Sentinel-1 InSAR + tide gauge + altimetry,"Kochi mainly sinking, -5 to -25 mm/yr, linked to groundwater depletion",hotspots -5 to -18 mm/yr (Edakochi median -11.1)
+Kochi PS-InSAR study 2026 (ScienceDirect S2590061726001894),"251 Sentinel-1 scenes 2016-2024, line of sight",up to -15 mm/yr and up to 120 mm cumulative (line of sight),Edakochi fastest tenth -13 mm/yr; 1% of pixels below -67 mm cumulative (line of sight)
+"Zhu et al. 2026, Geophysical Research Letters","Sentinel-1 2016-2024, India's coast",Kochi named a coastal subsidence hotspot,34.19 km2 of low land sinking > 5 mm/yr

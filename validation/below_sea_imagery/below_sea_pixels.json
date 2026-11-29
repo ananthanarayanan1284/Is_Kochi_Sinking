@@ -1,0 +1,666 @@
+{
+ "summary": {
+  "all_pixels_at_or_below_0m": 57,
+  "in_focus_area": 36,
+  "kumbalangi": {
+   "figure": "kumbalangi_below_sea_imagery.png",
+   "pixels": 17,
+   "centre": [
+    76.28812,
+    9.86647
+   ],
+   "imagery_date": "1/28/2026",
+   "imagery_source": "Vantor",
+   "heights_m": [
+    -0.56,
+    -0.49,
+    -0.45,
+    -0.43,
+    -0.33,
+    -0.33,
+    -0.27,
+    -0.23,
+    -0.22,
+    -0.16,
+    -0.11,
+    -0.09,
+    -0.07,
+    -0.06,
+    -0.06,
+    -0.02,
+    -0.02
+   ]
+  },
+  "other_focus": [
+   {
+    "lon": 76.27786,
+    "lat": 10.04373,
+    "h": -0.48,
+    "vel": -1.1,
+    "focus": true,
+    "area": "near Edappally (3.9 km)",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.30772,
+    "lat": 10.02625,
+    "h": -4.12,
+    "vel": 0.9,
+    "focus": true,
+    "area": "Edappally",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.30845,
+    "lat": 10.02625,
+    "h": -2.03,
+    "vel": 1.1,
+    "focus": true,
+    "area": "Edappally",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.31205,
+    "lat": 10.01466,
+    "h": -0.07,
+    "vel": 0.9,
+    "focus": true,
+    "area": "near Edappally (1.3 km)",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.26604,
+    "lat": 10.00761,
+    "h": -0.2,
+    "vel": -3.6,
+    "focus": true,
+    "area": "near Bolgatty / Mulavukad (2.5 km)",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.26604,
+    "lat": 10.00688,
+    "h": -0.03,
+    "vel": -5.1,
+    "focus": true,
+    "area": "near Bolgatty / Mulavukad (2.4 km)",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.30103,
+    "lat": 9.99662,
+    "h": -0.53,
+    "vel": 0.6,
+    "focus": true,
+    "area": "Palarivattom",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.30176,
+    "lat": 9.99662,
+    "h": -0.18,
+    "vel": 1.2,
+    "focus": true,
+    "area": "Palarivattom",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.2718,
+    "lat": 9.98805,
+    "h": -0.38,
+    "vel": 1.7,
+    "focus": true,
+    "area": "Bolgatty / Mulavukad",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.27472,
+    "lat": 9.9866,
+    "h": -0.5,
+    "vel": 1.2,
+    "focus": true,
+    "area": "Marine Drive",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.28201,
+    "lat": 9.98512,
+    "h": -0.13,
+    "vel": -0.6,
+    "focus": true,
+    "area": "Marine Drive",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.28274,
+    "lat": 9.98512,
+    "h": -0.01,
+    "vel": -1.3,
+    "focus": true,
+    "area": "Marine Drive",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.29074,
+    "lat": 9.97858,
+    "h": -0.05,
+    "vel": -4.3,
+    "focus": true,
+    "area": "near Ernakulam South (1.1 km)",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.27099,
+    "lat": 9.96635,
+    "h": -0.06,
+    "vel": 1.6,
+    "focus": true,
+    "area": "near Mattancherry (1.6 km)",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.28259,
+    "lat": 9.94678,
+    "h": -0.58,
+    "vel": 1.1,
+    "focus": true,
+    "area": "Willingdon Island",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.28332,
+    "lat": 9.94678,
+    "h": -0.03,
+    "vel": 0.3,
+    "focus": true,
+    "area": "Willingdon Island",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.3015,
+    "lat": 9.93079,
+    "h": -0.22,
+    "vel": -0.5,
+    "focus": true,
+    "area": "near Thevara (1.2 km)",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.25625,
+    "lat": 9.92807,
+    "h": -0.34,
+    "vel": -2.7,
+    "focus": true,
+    "area": "near Thoppumpady / Palluruthy (1.5 km)",
+    "imagery_date": "1/28/2026"
+   },
+   {
+    "lon": 76.3123,
+    "lat": 9.89603,
+    "h": -0.03,
+    "vel": -9.6,
+    "focus": true,
+    "area": "near Edakochi / Kumbalam (1.6 km)",
+    "imagery_date": "1/28/2026"
+   }
+  ]
+ },
+ "pixels": [
+  {
+   "lon": 76.27786,
+   "lat": 10.04373,
+   "h": -0.48,
+   "vel": -1.1,
+   "focus": true,
+   "area": "near Edappally (3.9 km)"
+  },
+  {
+   "lon": 76.30772,
+   "lat": 10.02625,
+   "h": -4.12,
+   "vel": 0.9,
+   "focus": true,
+   "area": "Edappally"
+  },
+  {
+   "lon": 76.30845,
+   "lat": 10.02625,
+   "h": -2.03,
+   "vel": 1.1,
+   "focus": true,
+   "area": "Edappally"
+  },
+  {
+   "lon": 76.31205,
+   "lat": 10.01466,
+   "h": -0.07,
+   "vel": 0.9,
+   "focus": true,
+   "area": "near Edappally (1.3 km)"
+  },
+  {
+   "lon": 76.36457,
+   "lat": 10.00866,
+   "h": -0.02,
+   "vel": 1.6,
+   "focus": false,
+   "area": "near Kakkanad (reference) (2.6 km)"
+  },
+  {
+   "lon": 76.26604,
+   "lat": 10.00761,
+   "h": -0.2,
+   "vel": -3.6,
+   "focus": true,
+   "area": "near Bolgatty / Mulavukad (2.5 km)"
+  },
+  {
+   "lon": 76.26604,
+   "lat": 10.00688,
+   "h": -0.03,
+   "vel": -5.1,
+   "focus": true,
+   "area": "near Bolgatty / Mulavukad (2.4 km)"
+  },
+  {
+   "lon": 76.35287,
+   "lat": 10.0022,
+   "h": -1.55,
+   "vel": -1.1,
+   "focus": false,
+   "area": "near Kakkanad (reference) (1.9 km)"
+  },
+  {
+   "lon": 76.30103,
+   "lat": 9.99662,
+   "h": -0.53,
+   "vel": 0.6,
+   "focus": true,
+   "area": "Palarivattom"
+  },
+  {
+   "lon": 76.30176,
+   "lat": 9.99662,
+   "h": -0.18,
+   "vel": 1.2,
+   "focus": true,
+   "area": "Palarivattom"
+  },
+  {
+   "lon": 76.2718,
+   "lat": 9.98805,
+   "h": -0.38,
+   "vel": 1.7,
+   "focus": true,
+   "area": "Bolgatty / Mulavukad"
+  },
+  {
+   "lon": 76.27472,
+   "lat": 9.9866,
+   "h": -0.5,
+   "vel": 1.2,
+   "focus": true,
+   "area": "Marine Drive"
+  },
+  {
+   "lon": 76.28201,
+   "lat": 9.98512,
+   "h": -0.13,
+   "vel": -0.6,
+   "focus": true,
+   "area": "Marine Drive"
+  },
+  {
+   "lon": 76.28274,
+   "lat": 9.98512,
+   "h": -0.01,
+   "vel": -1.3,
+   "focus": true,
+   "area": "Marine Drive"
+  },
+  {
+   "lon": 76.29074,
+   "lat": 9.97858,
+   "h": -0.05,
+   "vel": -4.3,
+   "focus": true,
+   "area": "near Ernakulam South (1.1 km)"
+  },
+  {
+   "lon": 76.27099,
+   "lat": 9.96635,
+   "h": -0.06,
+   "vel": 1.6,
+   "focus": true,
+   "area": "near Mattancherry (1.6 km)"
+  },
+  {
+   "lon": 76.28259,
+   "lat": 9.94678,
+   "h": -0.58,
+   "vel": 1.1,
+   "focus": true,
+   "area": "Willingdon Island"
+  },
+  {
+   "lon": 76.28332,
+   "lat": 9.94678,
+   "h": -0.03,
+   "vel": 0.3,
+   "focus": true,
+   "area": "Willingdon Island"
+  },
+  {
+   "lon": 76.338,
+   "lat": 9.93643,
+   "h": -1.72,
+   "vel": 0.2,
+   "focus": false,
+   "area": "near Vyttila (3.9 km)"
+  },
+  {
+   "lon": 76.33873,
+   "lat": 9.93643,
+   "h": -2.36,
+   "vel": 0.7,
+   "focus": false,
+   "area": "near Vyttila (3.9 km)"
+  },
+  {
+   "lon": 76.3015,
+   "lat": 9.93079,
+   "h": -0.22,
+   "vel": -0.5,
+   "focus": true,
+   "area": "near Thevara (1.2 km)"
+  },
+  {
+   "lon": 76.25625,
+   "lat": 9.92807,
+   "h": -0.34,
+   "vel": -2.7,
+   "focus": true,
+   "area": "near Thoppumpady / Palluruthy (1.5 km)"
+  },
+  {
+   "lon": 76.34161,
+   "lat": 9.92629,
+   "h": -0.02,
+   "vel": 2.6,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (4.6 km)"
+  },
+  {
+   "lon": 76.34234,
+   "lat": 9.92629,
+   "h": -0.5,
+   "vel": 1.2,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (4.7 km)"
+  },
+  {
+   "lon": 76.34307,
+   "lat": 9.92629,
+   "h": -0.12,
+   "vel": 2.6,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (4.7 km)"
+  },
+  {
+   "lon": 76.33942,
+   "lat": 9.92558,
+   "h": -1.61,
+   "vel": 2.4,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (4.3 km)"
+  },
+  {
+   "lon": 76.34015,
+   "lat": 9.92557,
+   "h": -0.21,
+   "vel": 5,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (4.4 km)"
+  },
+  {
+   "lon": 76.34161,
+   "lat": 9.92557,
+   "h": -0.53,
+   "vel": 1.6,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (4.6 km)"
+  },
+  {
+   "lon": 76.33941,
+   "lat": 9.92485,
+   "h": -2.3,
+   "vel": 2,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (4.3 km)"
+  },
+  {
+   "lon": 76.34087,
+   "lat": 9.92485,
+   "h": 0,
+   "vel": 3.3,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (4.5 km)"
+  },
+  {
+   "lon": 76.3416,
+   "lat": 9.92485,
+   "h": -0.34,
+   "vel": 4.1,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (4.5 km)"
+  },
+  {
+   "lon": 76.35251,
+   "lat": 9.91684,
+   "h": -0.11,
+   "vel": 1.1,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (5.4 km)"
+  },
+  {
+   "lon": 76.34667,
+   "lat": 9.91542,
+   "h": -0.28,
+   "vel": 3.7,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (4.8 km)"
+  },
+  {
+   "lon": 76.3474,
+   "lat": 9.91542,
+   "h": -0.65,
+   "vel": 3,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (4.8 km)"
+  },
+  {
+   "lon": 76.34886,
+   "lat": 9.91541,
+   "h": -1.89,
+   "vel": 0.7,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (5.0 km)"
+  },
+  {
+   "lon": 76.35178,
+   "lat": 9.9154,
+   "h": -0.78,
+   "vel": 4.9,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (5.3 km)"
+  },
+  {
+   "lon": 76.34959,
+   "lat": 9.91469,
+   "h": -0.08,
+   "vel": 1.2,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (5.1 km)"
+  },
+  {
+   "lon": 76.35031,
+   "lat": 9.91396,
+   "h": -0.5,
+   "vel": 2.7,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (5.1 km)"
+  },
+  {
+   "lon": 76.3123,
+   "lat": 9.89603,
+   "h": -0.03,
+   "vel": -9.6,
+   "focus": true,
+   "area": "near Edakochi / Kumbalam (1.6 km)"
+  },
+  {
+   "lon": 76.36986,
+   "lat": 9.87844,
+   "h": -0.14,
+   "vel": 3.4,
+   "focus": false,
+   "area": "near Edakochi / Kumbalam (7.9 km)"
+  },
+  {
+   "lon": 76.28666,
+   "lat": 9.86864,
+   "h": -0.06,
+   "vel": -4,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28666,
+   "lat": 9.86791,
+   "h": -0.33,
+   "vel": 1.5,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28666,
+   "lat": 9.86719,
+   "h": -0.27,
+   "vel": -2.3,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28739,
+   "lat": 9.86719,
+   "h": -0.33,
+   "vel": -0.1,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28738,
+   "lat": 9.86646,
+   "h": -0.56,
+   "vel": -2.9,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28811,
+   "lat": 9.86646,
+   "h": -0.49,
+   "vel": -2.6,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28738,
+   "lat": 9.86574,
+   "h": -0.45,
+   "vel": -6.1,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28811,
+   "lat": 9.86574,
+   "h": -0.43,
+   "vel": -2,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28884,
+   "lat": 9.86573,
+   "h": -0.11,
+   "vel": 0.8,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28957,
+   "lat": 9.86573,
+   "h": -0.02,
+   "vel": -1,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28738,
+   "lat": 9.86502,
+   "h": -0.22,
+   "vel": -5.8,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28811,
+   "lat": 9.86501,
+   "h": -0.23,
+   "vel": 0.3,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28884,
+   "lat": 9.86501,
+   "h": -0.16,
+   "vel": -0.6,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28957,
+   "lat": 9.86501,
+   "h": -0.02,
+   "vel": 1.3,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28738,
+   "lat": 9.86429,
+   "h": -0.09,
+   "vel": 0.9,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28811,
+   "lat": 9.86429,
+   "h": -0.07,
+   "vel": 3.3,
+   "focus": true,
+   "area": "Kumbalangi"
+  },
+  {
+   "lon": 76.28883,
+   "lat": 9.86429,
+   "h": -0.06,
+   "vel": -1.8,
+   "focus": true,
+   "area": "Kumbalangi"
+  }
+ ]
+}

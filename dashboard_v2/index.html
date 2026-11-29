@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kochi Ground Watch</title>
+  <meta name="description" content="Interactive map of ground movement in Kochi from Sentinel-1 InSAR, 2017–2024/25, with straight-line projections and resident reports.">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="map" aria-label="Map of ground movement in Kochi"></div>
+
+  <!-- top bar -->
+  <header class="topbar glass">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" class="logo">
+      <div>
+        <h1>Kochi Ground Watch</h1>
+        <p>Sentinel-1 InSAR · 80 m pixels · dry seasons 2017 – 2024/25</p>
+      </div>
+    </div>
+    <div class="seg" id="modeSeg" role="tablist" aria-label="View">
+      <button data-mode="measured" class="on" role="tab">Measured</button>
+      <button data-mode="projection" role="tab">Projection</button>
+    </div>
+    <div class="tools">
+      <div class="seg small" id="colorSeg" title="What the colours show in Measured view">
+        <button data-color="season" class="on">Since 2017</button>
+        <button data-color="rate">Rate</button>
+      </div>
+      <button class="tool" id="btn3d" aria-pressed="false" title="Tilt the map and raise each pixel by how much it sank">3D</button>
+      <button class="tool" id="btnBase" title="Switch background map">Satellite</button>
+      <button class="tool accent" id="btnReport" title="Open the report page on a phone"><span class="lg">Report from phone</span><span class="sm">Report</span></button>
+      <button class="tool icon" id="btnAlerts" title="Desktop alerts for new reports" aria-label="Desktop alerts">
+        <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6Zm0 19a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3Z"/></svg>
+      </button>
+      <button class="tool icon" id="btnTheme" title="Light or dark" aria-label="Light or dark theme">
+        <svg viewBox="0 0 24 24"><path d="M21 13.2A8.5 8.5 0 1 1 10.8 3a6.6 6.6 0 0 0 10.2 10.2Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- left: statistics -->
+  <aside id="stats" class="panel glass" aria-label="Statistics">
+    <button class="sheet-handle" id="statsHandle" aria-label="Show or hide statistics"></button>
+    <div id="statsMeasured">
+      <div class="panel-kicker">Focus area · current view</div>
+      <div class="tiles">
+        <div class="tile"><span class="t-label">Sinking &gt; 5 mm/yr</span><b id="stSink">–</b><span class="t-unit">km²</span></div>
+        <div class="tile"><span class="t-label">Median rate</span><b id="stMed">–</b><span class="t-unit">mm/yr</span></div>
+        <div class="tile"><span class="t-label">Down &gt; 2 cm by <span id="stSeasonLbl">–</span></span><b id="stShare">–</b><span class="t-unit">% of pixels</span></div>
+        <div class="tile"><span class="t-label">Measured pixels</span><b id="stN">–</b><span class="t-unit">80 m</span></div>
+      </div>
+      <div class="sub-title">Fastest-sinking tenth in view, mm since 2017</div>
+      <div id="stBars" class="chart"></div>
+    </div>
+    <div id="statsProjection" hidden>
+      <div class="panel-kicker">Focus area · measured land · year <span id="pjYearK">–</span></div>
+      <div class="proj-big">
+        <div><span class="t-label">Below that year’s sea, with sinking</span><b id="pjWith">–</b><span class="t-unit" id="pjWithPct">–</span></div>
+        <div><span class="t-label">Sea-level rise alone</span><b id="pjSea">–</b><span class="t-unit" id="pjSeaPct">–</span></div>
+      </div>
+      <div id="pjChart" class="chart"></div>
+      <div class="key-row"><span class="ki"><span class="k with"></span>sea + measured sinking</span><span class="ki"><span class="k sea"></span>sea alone</span></div>
+      <table class="milestones" id="pjMiles"></table>
+      <div class="control">
+        <label for="seaRate">Sea-level rise <b id="seaRateVal">1.75</b> mm/yr</label>
+        <input type="range" id="seaRate" min="0" max="10" step="0.05" value="1.75">
+        <div class="presets"><button data-sea="1.75">1.75 Kochi</button><button data-sea="3.3">3.3 global avg</button><button data-sea="6">6</button><button data-sea="10">10</button></div>
+      </div>
+      <label class="switch"><input type="checkbox" id="withSink" checked><span></span>Include each pixel’s measured sinking</label>
+      <p class="caveat">Straight-line arithmetic at 2017–2024 rates, not a forecast. Compaction usually slows, sea-level rise is accelerating, heights (DeltaDTM) are uncertain by a few decimetres, and sea walls, bunds and tides are not included.</p>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="reports">
+      <div class="sub-title">Ground reports <span class="pill" id="repCount">0</span> <span class="live-dot" id="liveDot" title="Live connection"></span></div>
+      <ul id="repList" class="rep-list"><li class="muted small">No reports yet.</li></ul>
+    </div>
+  </aside>
+
+  <!-- right: details drawer -->
+  <aside id="drawer" class="panel glass drawer" aria-label="Details" hidden>
+    <div class="drawer-head">
+      <div class="seg small" id="drawerTabs">
+        <button data-tab="detail" class="on">Details</button>
+        <button data-tab="compare">Compare <span class="pill" id="pinCount">0</span></button>
+      </div>
+      <button class="x" id="drawerClose" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- bottom: timeline -->
+  <footer id="timeline" class="glass">
+    <button id="play" class="play" aria-label="Play">
+      <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
+      <svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+    </button>
+    <div class="tl-main">
+      <div class="tl-top">
+        <span class="tl-now" id="tlNow">–</span>
+        <span class="tl-sub" id="tlSub">–</span>
+        <label class="tl-year" id="tlYearBox" hidden>Go to year <input id="yearInput" type="number" min="2025" max="10000" step="1"></label>
+      </div>
+      <div class="tl-track">
+        <div class="tl-seg measured"><span>Measured</span></div>
+        <div class="tl-seg proj"><span>Projection at today’s rates</span></div>
+        <input type="range" id="slider" min="0" max="1000" step="1" value="280" aria-label="Time">
+        <div class="ticks" id="ticks"></div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="tooltip glass" hidden></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="badge" class="badge glass" hidden></div>
+
+  <div id="qrModal" class="modal" hidden>
+    <div class="modal-card glass">
+      <button class="x" data-close aria-label="Close">×</button>
+      <h2>Report from a phone</h2>
+      <div id="qrBox" class="qr"></div>
+      <p class="mono" id="qrUrl">–</p>
+      <ol class="small">
+        <li>Connect the phone to the <b>same Wi-Fi</b> as this laptop and scan the code.</li>
+        <li>The phone warns that the connection is not private (the certificate is made on this laptop). Tap <b>Advanced → Proceed</b> once.</li>
+        <li>Allow location, fill in the form and send. The report appears on this map at once.</li>
+      </ol>
+      <p class="muted small" id="qrNote"></p>
+    </div>
+  </div>
+
+  <div id="loading"><div class="spinner"></div><p>Loading 85,639 pixels…</p></div>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="vendor/deck.min.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="data/kochi_data.js"></script>
+  <script src="data/vectors.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/panels.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/live.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

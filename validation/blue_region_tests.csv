@@ -1,0 +1,6 @@
+class,pixels,share_pct,expected_from_noise_pct,median_1st_half,median_2nd_half,same_direction_both_halves_pct,median_R2,share_if_upland_is_zero_pct
+sinking > 10,1273,1.4,,-8.58,-14.53,99.2,0.88,0.9
+sinking 5-10,4330,4.8,,-3.72,-8.69,89.8,0.66,3.0
+sinking 3-5,6268,6.9,2.8,-1.59,-5.95,72.5,0.45,3.7
+not significant,76056,84.3,,1.93,-2.65,24.8,0.06,80.2
+apparent rising > 3,2328,2.6,2.8,7.25,-0.79,35.1,0.35,12.2

@@ -1,0 +1,5 @@
+our values,pixels,min,p5,median,p95,max,sinking_pct,inside_published_range_pct
+"line of sight 2016-2017, straight line (as PS-InSAR reports)",710,-47.07,-21.05,-6.01,9.06,69.83,79.6,94.2
+"line of sight 2016-2017, yearly cycle removed",710,-48.79,-21.22,-5.89,8.99,71.61,79.3,94.6
+vertical 2016-2017,710,-63.56,-28.42,-8.11,12.24,94.33,79.4,90.0
+"vertical 2017-2024 (Part 2, main result)",1233,-11.29,-3.41,-0.7,1.81,6.63,73.6,100.0

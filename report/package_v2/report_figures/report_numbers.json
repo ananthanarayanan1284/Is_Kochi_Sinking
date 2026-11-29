@@ -1,0 +1,809 @@
+{
+ "grid": {
+  "rows": 553,
+  "cols": 312,
+  "pixel_m": 80,
+  "crs": "EPSG:32643",
+  "measured_pixels": 90255,
+  "measured_pct": 52.3
+ },
+ "noise": {
+  "sigma_mm_yr": 1.56,
+  "detection_limit_mm_yr": 3.0,
+  "height_offset_m": 95.0
+ },
+ "network_all": {
+  "dates": 79,
+  "pairs": 224,
+  "first": "20170110",
+  "last": "20241223"
+ },
+ "network_dry": {
+  "dates": 26,
+  "pairs": 48,
+  "first": "20170110",
+  "last": "20241223",
+  "pairs_within_season": 26,
+  "pairs_between_seasons": 22,
+  "dates_list": [
+   "20170110",
+   "20170311",
+   "20180105",
+   "20180210",
+   "20180318",
+   "20181207",
+   "20190112",
+   "20190223",
+   "20190331",
+   "20191208",
+   "20200113",
+   "20200224",
+   "20200331",
+   "20201220",
+   "20210125",
+   "20210302",
+   "20211215",
+   "20220120",
+   "20220225",
+   "20221222",
+   "20230127",
+   "20230304",
+   "20231217",
+   "20240122",
+   "20240310",
+   "20241223"
+  ]
+ },
+ "example_pair": {
+  "pair": "20231217_20240122",
+  "days": 36,
+  "mean_coherence": 0.596,
+  "product": "S1_165_000000s1n00-353278s2n02-353277s3n03_IW_20231217_20240122_VV_INT80_E5A3",
+  "has_amp": true,
+  "has_wrapped": true
+ },
+ "long_pair": {
+  "pair": "20200113_20210125",
+  "days": 378,
+  "mean_coherence": 0.433
+ },
+ "coherence_all": {
+  "median": 0.526
+ },
+ "coherence_dry": {
+  "median": 0.47,
+  "short_median": 0.52,
+  "yearly_median": 0.433
+ },
+ "timeseries": {
+  "file": "timeseries_tropHgt_ramp_demErr.h5",
+  "dates": 26,
+  "excluded_dates": []
+ },
+ "corrections": {
+  "1 \u00b7 After network inversion": {
+   "median": -0.14,
+   "iqr": 2.72
+  },
+  "2 \u00b7 + atmosphere (height correlation)": {
+   "median": 0.17,
+   "iqr": 3.05
+  },
+  "3 \u00b7 + tilt plane (stable ground)": {
+   "median": -0.19,
+   "iqr": 2.33
+  },
+  "4 \u00b7 + DEM error = final": {
+   "median": -0.33,
+   "iqr": 2.3
+  }
+ },
+ "incidence_deg": {
+  "min": 41.6,
+  "max": 43.5
+ },
+ "elevation": {
+  "low_km2_deltadtm": 681.1,
+  "low_km2_surface": 453.2,
+  "surface_minus_ground_median_m": 5.14,
+  "Kakkanad (reference)": {
+   "ground_median_m": 6.9,
+   "surface_median_m": 17.0,
+   "below_10m_pct": 73.6
+  },
+  "Edappally": {
+   "ground_median_m": 3.8,
+   "surface_median_m": 9.0,
+   "below_10m_pct": 100.0
+  },
+  "Palarivattom": {
+   "ground_median_m": 3.8,
+   "surface_median_m": 8.0,
+   "below_10m_pct": 100.0
+  },
+  "Fort Kochi": {
+   "ground_median_m": 1.6,
+   "surface_median_m": 6.0,
+   "below_10m_pct": 100.0
+  },
+  "Edakochi / Kumbalam": {
+   "ground_median_m": 1.4,
+   "surface_median_m": 6.0,
+   "below_10m_pct": 100.0
+  }
+ },
+ "validation": {
+  "airport": {
+   "n_points": 1233,
+   "min_mm": -11.29,
+   "max_mm": 6.63,
+   "median_mm": -0.7,
+   "share_sinking_pct": 73.6
+  },
+  "published_airport": [
+   -21.83,
+   23.61
+  ],
+  "upland": {
+   "n_points": 4795,
+   "median_mm": -1.46,
+   "iqr_mm": 2.11
+  },
+  "halves_r": 0.321,
+  "median_uncertainty_mm": 0.8
+ },
+ "uncertainty": {
+  "median_std_mm_yr": 0.8
+ },
+ "classes_pct": {
+  "sinking > 10 mm/yr": 1.4,
+  "sinking 5\u201310 mm/yr": 4.8,
+  "sinking 3\u20135 mm/yr (likely)": 6.9,
+  "no significant movement (within \u00b13)": 84.3,
+  "apparent rising > 3 mm/yr": 2.6
+ },
+ "risk_breakdown_km2": {
+  "part1": 41.24,
+  "part2_part1box_surface": 65.4,
+  "part2_part1box_deltadtm": 88.9,
+  "part2_full": 116.7,
+  "part2_significant_below_minus_3": 69.5
+ },
+ "island_check": {
+  "closed_triangles": 9,
+  "areas": [
+   {
+    "area": "Fort Kochi",
+    "measured_pct": 96.2,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Mattancherry",
+    "measured_pct": 96.2,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Willingdon Island",
+    "measured_pct": 96.3,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Marine Drive",
+    "measured_pct": 98.2,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Ernakulam South",
+    "measured_pct": 98.4,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Thevara",
+    "measured_pct": 94.3,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Kadavanthra",
+    "measured_pct": 98.7,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Vyttila",
+    "measured_pct": 97.1,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Palarivattom",
+    "measured_pct": 100.0,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Edappally",
+    "measured_pct": 99.9,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Bolgatty / Mulavukad",
+    "measured_pct": 78.0,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Vypin (south)",
+    "measured_pct": 61.1,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Kakkanad (reference)",
+    "measured_pct": 99.8,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Thoppumpady / Palluruthy",
+    "measured_pct": 94.0,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Edakochi / Kumbalam",
+    "measured_pct": 83.4,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Kumbalangi",
+    "measured_pct": 77.9,
+    "triangles_with_jump_pct": 0.0
+   },
+   {
+    "area": "Chellanam",
+    "measured_pct": 0.0,
+    "triangles_with_jump_pct": 11.1
+   }
+  ]
+ },
+ "hyp3_metadata": {
+  "Reference Granule": "S1_353277_IW3_20231217T004127_VV_3051-BURST, S1_353278_IW2_20231217T004129_VV_3051-BURST, S1_353278_IW3_20231217T004130_VV_3051-BURST, S1_353279_IW2_20231217T004131_VV_3051-BURST, S1_353279_IW3_20231217T004132_VV_3051-BURST",
+  "Secondary Granule": "S1_353277_IW3_20240122T004125_VV_193C-BURST, S1_353278_IW2_20240122T004127_VV_193C-BURST, S1_353278_IW3_20240122T004128_VV_193C-BURST, S1_353279_IW2_20240122T004130_VV_193C-BURST, S1_353279_IW3_20240122T004131_VV_193C-BURST",
+  "Reference Pass Direction": "DESCENDING",
+  "Reference Orbit Number": "51687",
+  "Secondary Pass Direction": "DESCENDING",
+  "Secondary Orbit Number": "52212",
+  "Baseline": "72.86448075441861",
+  "UTC time": "2489.21195",
+  "Heading": "-167.987287889545",
+  "Spacecraft height": "693000.0",
+  "Earth radius at nadir": "6337286.638938101",
+  "Slant range near": "845507.8154658655",
+  "Slant range center": "875033.8504888249",
+  "Slant range far": "904559.8855117842",
+  "Range looks": "20",
+  "Azimuth looks": "4",
+  "INSAR phase filter": "yes",
+  "Phase filter parameter": "0.5",
+  "Range bandpass filter": "no",
+  "Azimuth bandpass filter": "no",
+  "DEM source": "GLO_30",
+  "DEM resolution (m)": "30",
+  "Unwrapping type": "snaphu_mcf",
+  "Speckle filter": "yes",
+  "Water mask": "yes"
+ },
+ "summary_part2": {
+  "period": "2017-2024",
+  "first_date": "20170110",
+  "last_date": "20241223",
+  "n_dates": 26,
+  "n_pairs": 48,
+  "pixel_m": 80,
+  "risk_km2_measured": 116.67,
+  "risk_km2_estimated": 160.07,
+  "risk_hc_km2_measured": 34.19,
+  "risk_hc_km2_estimated": 46.91,
+  "low_km2": 681.09,
+  "elevation_model": "DeltaDTM v1.1 (EGM2008)",
+  "dry_months": [
+   12,
+   1,
+   2,
+   3
+  ],
+  "low_km2_surface_model": 453.25,
+  "risk_km2_measured_surface_model": 86.11,
+  "fastest_mm": -11.1,
+  "median_mm": -0.33,
+  "sea_level_rise_mm": 1.75,
+  "uncertain_below_mm": 2.0,
+  "height_offset_added_m": 95.0,
+  "reference_area_median_removed_mm": -0.03,
+  "validation": {
+   "airport": {
+    "n_points": 1233,
+    "min_mm": -11.29,
+    "max_mm": 6.63,
+    "median_mm": -0.7,
+    "share_sinking_pct": 73.6
+   },
+   "published_airport": [
+    -21.83,
+    23.61
+   ],
+   "upland": {
+    "n_points": 4795,
+    "median_mm": -1.46,
+    "iqr_mm": 2.11
+   },
+   "halves_r": 0.321,
+   "median_uncertainty_mm": 0.8
+  }
+ },
+ "summary_part1": {
+  "period": "2017-2024",
+  "first_date": "20170110",
+  "last_date": "20241223",
+  "n_dates": 79,
+  "n_pairs": 224,
+  "pixel_m": 80,
+  "risk_km2_measured": 41.24,
+  "risk_km2_estimated": 56.4,
+  "low_km2": 343.54,
+  "fastest_mm": -9.3,
+  "median_mm": -0.22,
+  "sea_level_rise_mm": 1.75,
+  "uncertain_below_mm": 2.0,
+  "height_offset_added_m": 95.0,
+  "reference_area_median_removed_mm": 1.34,
+  "validation": {
+   "airport": {
+    "n_points": 827,
+    "min_mm": -5.22,
+    "max_mm": 1.98,
+    "median_mm": -1.74,
+    "share_sinking_pct": 97.8
+   },
+   "published_airport": [
+    -21.83,
+    23.61
+   ],
+   "upland": {
+    "n_points": 3122,
+    "median_mm": -2.9,
+    "iqr_mm": 2.31
+   },
+   "halves_r": 0.542,
+   "median_uncertainty_mm": 0.68
+  }
+ },
+ "area_ranking.csv": [
+  {
+   "area": "Thoppumpady / Palluruthy",
+   "n_points": 679,
+   "median_mm": -3.69,
+   "p10_mm": -9.22,
+   "low_pct": 75.0,
+   "risk_pct": 98.2,
+   "hc_pct": 28.6
+  },
+  {
+   "area": "Edakochi / Kumbalam",
+   "n_points": 267,
+   "median_mm": -11.14,
+   "p10_mm": -17.82,
+   "low_pct": 44.9,
+   "risk_pct": 98.1,
+   "hc_pct": 92.1
+  },
+  {
+   "area": "Kumbalangi",
+   "n_points": 296,
+   "median_mm": -7.07,
+   "p10_mm": -10.28,
+   "low_pct": 45.8,
+   "risk_pct": 92.9,
+   "hc_pct": 75.3
+  },
+  {
+   "area": "Kadavanthra",
+   "n_points": 387,
+   "median_mm": -3.99,
+   "p10_mm": -7.07,
+   "low_pct": 99.5,
+   "risk_pct": 92.8,
+   "hc_pct": 28.2
+  },
+  {
+   "area": "Fort Kochi",
+   "n_points": 376,
+   "median_mm": -3.11,
+   "p10_mm": -4.34,
+   "low_pct": 55.3,
+   "risk_pct": 89.1,
+   "hc_pct": 2.9
+  },
+  {
+   "area": "Ernakulam South",
+   "n_points": 481,
+   "median_mm": -3.57,
+   "p10_mm": -5.81,
+   "low_pct": 99.2,
+   "risk_pct": 82.5,
+   "hc_pct": 20.0
+  },
+  {
+   "area": "Vypin (south)",
+   "n_points": 489,
+   "median_mm": -2.65,
+   "p10_mm": -8.32,
+   "low_pct": 72.5,
+   "risk_pct": 69.7,
+   "hc_pct": 23.1
+  },
+  {
+   "area": "Mattancherry",
+   "n_points": 231,
+   "median_mm": -2.17,
+   "p10_mm": -3.54,
+   "low_pct": 60.8,
+   "risk_pct": 65.4,
+   "hc_pct": 0.9
+  },
+  {
+   "area": "Thevara",
+   "n_points": 279,
+   "median_mm": -2.73,
+   "p10_mm": -5.71,
+   "low_pct": 60.9,
+   "risk_pct": 60.9,
+   "hc_pct": 17.2
+  },
+  {
+   "area": "Willingdon Island",
+   "n_points": 621,
+   "median_mm": -2.23,
+   "p10_mm": -5.18,
+   "low_pct": 77.6,
+   "risk_pct": 59.4,
+   "hc_pct": 11.8
+  },
+  {
+   "area": "Marine Drive",
+   "n_points": 326,
+   "median_mm": -1.16,
+   "p10_mm": -2.55,
+   "low_pct": 83.0,
+   "risk_pct": 27.6,
+   "hc_pct": 0.0
+  },
+  {
+   "area": "Vyttila",
+   "n_points": 610,
+   "median_mm": -0.6,
+   "p10_mm": -2.48,
+   "low_pct": 88.8,
+   "risk_pct": 20.8,
+   "hc_pct": 1.6
+  },
+  {
+   "area": "Bolgatty / Mulavukad",
+   "n_points": 71,
+   "median_mm": -0.03,
+   "p10_mm": -1.51,
+   "low_pct": 28.8,
+   "risk_pct": 9.9,
+   "hc_pct": 0.0
+  },
+  {
+   "area": "Palarivattom",
+   "n_points": 492,
+   "median_mm": -0.0,
+   "p10_mm": -0.74,
+   "low_pct": 100.0,
+   "risk_pct": 2.2,
+   "hc_pct": 0.0
+  },
+  {
+   "area": "Edappally",
+   "n_points": 708,
+   "median_mm": -0.09,
+   "p10_mm": -0.94,
+   "low_pct": 100.0,
+   "risk_pct": 1.6,
+   "hc_pct": 0.0
+  },
+  {
+   "area": "Kakkanad (reference)",
+   "n_points": 1096,
+   "median_mm": 0.0,
+   "p10_mm": -0.77,
+   "low_pct": 73.3,
+   "risk_pct": 0.5,
+   "hc_pct": 0.0
+  },
+  {
+   "area": "Chellanam",
+   "n_points": 0,
+   "median_mm": NaN,
+   "p10_mm": NaN,
+   "low_pct": 24.4,
+   "risk_pct": 0.0,
+   "hc_pct": 0.0
+  }
+ ],
+ "area_ranking_part1_vs_part2.csv": [
+  {
+   "area": "Thoppumpady / Palluruthy",
+   "n_points_p2": 679,
+   "median_mm_p2": -3.69,
+   "risk_pct_p2": 98.2,
+   "hc_pct": 28.6,
+   "n_points_p1": NaN,
+   "median_mm_p1": NaN,
+   "risk_pct_p1": NaN
+  },
+  {
+   "area": "Edakochi / Kumbalam",
+   "n_points_p2": 267,
+   "median_mm_p2": -11.14,
+   "risk_pct_p2": 98.1,
+   "hc_pct": 92.1,
+   "n_points_p1": NaN,
+   "median_mm_p1": NaN,
+   "risk_pct_p1": NaN
+  },
+  {
+   "area": "Kumbalangi",
+   "n_points_p2": 296,
+   "median_mm_p2": -7.07,
+   "risk_pct_p2": 92.9,
+   "hc_pct": 75.3,
+   "n_points_p1": NaN,
+   "median_mm_p1": NaN,
+   "risk_pct_p1": NaN
+  },
+  {
+   "area": "Kadavanthra",
+   "n_points_p2": 387,
+   "median_mm_p2": -3.99,
+   "risk_pct_p2": 92.8,
+   "hc_pct": 28.2,
+   "n_points_p1": 385.0,
+   "median_mm_p1": -3.47,
+   "risk_pct_p1": 85.0
+  },
+  {
+   "area": "Fort Kochi",
+   "n_points_p2": 376,
+   "median_mm_p2": -3.11,
+   "risk_pct_p2": 89.1,
+   "hc_pct": 2.9,
+   "n_points_p1": 359.0,
+   "median_mm_p1": -2.25,
+   "risk_pct_p1": 64.9
+  },
+  {
+   "area": "Ernakulam South",
+   "n_points_p2": 481,
+   "median_mm_p2": -3.57,
+   "risk_pct_p2": 82.5,
+   "hc_pct": 20.0,
+   "n_points_p1": 482.0,
+   "median_mm_p1": -3.1,
+   "risk_pct_p1": 78.2
+  },
+  {
+   "area": "Vypin (south)",
+   "n_points_p2": 489,
+   "median_mm_p2": -2.65,
+   "risk_pct_p2": 69.7,
+   "hc_pct": 23.1,
+   "n_points_p1": 471.0,
+   "median_mm_p1": -1.01,
+   "risk_pct_p1": 32.9
+  },
+  {
+   "area": "Mattancherry",
+   "n_points_p2": 231,
+   "median_mm_p2": -2.17,
+   "risk_pct_p2": 65.4,
+   "hc_pct": 0.9,
+   "n_points_p1": 233.0,
+   "median_mm_p1": -0.99,
+   "risk_pct_p1": 21.8
+  },
+  {
+   "area": "Thevara",
+   "n_points_p2": 279,
+   "median_mm_p2": -2.73,
+   "risk_pct_p2": 60.9,
+   "hc_pct": 17.2,
+   "n_points_p1": 270.0,
+   "median_mm_p1": -2.18,
+   "risk_pct_p1": 55.4
+  },
+  {
+   "area": "Willingdon Island",
+   "n_points_p2": 621,
+   "median_mm_p2": -2.23,
+   "risk_pct_p2": 59.4,
+   "hc_pct": 11.8,
+   "n_points_p1": 610.0,
+   "median_mm_p1": -1.07,
+   "risk_pct_p1": 39.3
+  },
+  {
+   "area": "Marine Drive",
+   "n_points_p2": 326,
+   "median_mm_p2": -1.16,
+   "risk_pct_p2": 27.6,
+   "hc_pct": 0.0,
+   "n_points_p1": 327.0,
+   "median_mm_p1": -0.64,
+   "risk_pct_p1": 11.7
+  },
+  {
+   "area": "Vyttila",
+   "n_points_p2": 610,
+   "median_mm_p2": -0.6,
+   "risk_pct_p2": 20.8,
+   "hc_pct": 1.6,
+   "n_points_p1": 609.0,
+   "median_mm_p1": -0.08,
+   "risk_pct_p1": 11.2
+  },
+  {
+   "area": "Bolgatty / Mulavukad",
+   "n_points_p2": 71,
+   "median_mm_p2": -0.03,
+   "risk_pct_p2": 9.9,
+   "hc_pct": 0.0,
+   "n_points_p1": 35.0,
+   "median_mm_p1": 1.6,
+   "risk_pct_p1": 0.0
+  },
+  {
+   "area": "Palarivattom",
+   "n_points_p2": 492,
+   "median_mm_p2": -0.0,
+   "risk_pct_p2": 2.2,
+   "hc_pct": 0.0,
+   "n_points_p1": 492.0,
+   "median_mm_p1": 0.87,
+   "risk_pct_p1": 0.5
+  },
+  {
+   "area": "Edappally",
+   "n_points_p2": 708,
+   "median_mm_p2": -0.09,
+   "risk_pct_p2": 1.6,
+   "hc_pct": 0.0,
+   "n_points_p1": 708.0,
+   "median_mm_p1": 0.72,
+   "risk_pct_p1": 0.2
+  },
+  {
+   "area": "Kakkanad (reference)",
+   "n_points_p2": 1096,
+   "median_mm_p2": 0.0,
+   "risk_pct_p2": 0.5,
+   "hc_pct": 0.0,
+   "n_points_p1": 1088.0,
+   "median_mm_p1": 0.0,
+   "risk_pct_p1": 0.0
+  },
+  {
+   "area": "Chellanam",
+   "n_points_p2": 0,
+   "median_mm_p2": NaN,
+   "risk_pct_p2": 0.0,
+   "hc_pct": 0.0,
+   "n_points_p1": NaN,
+   "median_mm_p1": NaN,
+   "risk_pct_p1": NaN
+  }
+ ],
+ "part1_vs_part2.csv": [
+  {
+   "metric": "Dates / pairs",
+   "Part 1 (all seasons)": "79 / 224",
+   "Part 2 (dry season)": "26 / 48"
+  },
+  {
+   "metric": "Measured pixels in the Part 1 window, % (higher = better)",
+   "Part 1 (all seasons)": "60.6",
+   "Part 2 (dry season)": "67.2"
+  },
+  {
+   "metric": "Upland > 30 m median, mm/yr (closer to 0 = better)",
+   "Part 1 (all seasons)": "-2.9",
+   "Part 2 (dry season)": "-1.46"
+  },
+  {
+   "metric": "Upland > 30 m spread IQR, mm/yr (smaller = better)",
+   "Part 1 (all seasons)": "2.31",
+   "Part 2 (dry season)": "2.11"
+  },
+  {
+   "metric": "First vs second half r (higher = better)",
+   "Part 1 (all seasons)": "0.542",
+   "Part 2 (dry season)": "0.321"
+  },
+  {
+   "metric": "Median residual RMS, mm (smaller = better)",
+   "Part 1 (all seasons)": "5.92",
+   "Part 2 (dry season)": "4.37"
+  },
+  {
+   "metric": "Median velocity uncertainty, mm/yr",
+   "Part 1 (all seasons)": "0.68",
+   "Part 2 (dry season)": "0.8"
+  },
+  {
+   "metric": "Airport median, mm/yr",
+   "Part 1 (all seasons)": "-1.74",
+   "Part 2 (dry season)": "-0.7"
+  },
+  {
+   "metric": "Risk area measured, km\u00b2 (box and elevation model differ)",
+   "Part 1 (all seasons)": "41.24",
+   "Part 2 (dry season)": "116.67"
+  },
+  {
+   "metric": "Risk area estimated, km\u00b2 (box and elevation model differ)",
+   "Part 1 (all seasons)": "56.4",
+   "Part 2 (dry season)": "160.07"
+  },
+  {
+   "metric": "High-confidence risk area measured, km\u00b2",
+   "Part 1 (all seasons)": NaN,
+   "Part 2 (dry season)": "34.19"
+  }
+ ],
+ "deramp_test.csv": [
+  {
+   "version": "A \u00b7 plane on all pixels (Part 2)",
+   "North-east": -1.1,
+   "South-east": 1.58,
+   "South-west sinking zone": -2.34,
+   "Upland > 30 m": -1.82,
+   "Tilt (SE - NE)": 2.68,
+   "Upland spread IQR": 2.45
+  },
+  {
+   "version": "B \u00b7 plane outside the sinking zone",
+   "North-east": -0.13,
+   "South-east": 1.25,
+   "South-west sinking zone": -3.58,
+   "Upland > 30 m": -1.41,
+   "Tilt (SE - NE)": 1.38,
+   "Upland spread IQR": 2.15
+  },
+  {
+   "version": "C \u00b7 no plane removed",
+   "North-east": 1.12,
+   "South-east": -0.5,
+   "South-west sinking zone": -4.71,
+   "Upland > 30 m": -2.15,
+   "Tilt (SE - NE)": -1.62,
+   "Upland spread IQR": 2.51
+  }
+ ],
+ "risk_change_part1_to_part2.csv": [
+  {
+   "step": "Part 1 result",
+   "risk area measured (km\u00b2)": 41.2,
+   "change (km\u00b2)": NaN
+  },
+  {
+   "step": "+ dry season, tilt fix, more pixels (same box, same elevation model)",
+   "risk area measured (km\u00b2)": 65.4,
+   "change (km\u00b2)": 24.2
+  },
+  {
+   "step": "+ DeltaDTM instead of rooftop/tree heights",
+   "risk area measured (km\u00b2)": 88.9,
+   "change (km\u00b2)": 23.5
+  },
+  {
+   "step": "+ box extended south (= Part 2 result)",
+   "risk area measured (km\u00b2)": 116.7,
+   "change (km\u00b2)": 27.8
+  }
+ ]
+}

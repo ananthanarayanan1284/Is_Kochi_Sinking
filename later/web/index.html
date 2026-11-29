@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kochi Ground Movement Portal</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="logo">Kochi Ground Movement <span>Portal</span></div>
+  <div class="hright">
+    <span class="pill" id="period-pill">Sentinel‑1 InSAR</span>
+    <button id="btn-locate" class="hbtn">⌖ My location</button>
+    <button id="btn-report" class="hbtn accent">＋ Report a problem</button>
+  </div>
+</header>
+
+<main>
+  <aside class="side" id="side">
+    <section>
+      <h4>Layers</h4>
+      <label class="layer"><input type="checkbox" id="lyr-points" checked> Measurement points</label>
+      <label class="layer"><input type="checkbox" id="lyr-raster"> Velocity map (image)</label>
+      <label class="layer"><input type="checkbox" id="lyr-zones" checked> Risk zones</label>
+      <label class="layer"><input type="checkbox" id="lyr-areas"> Neighbourhoods</label>
+      <label class="layer"><input type="checkbox" id="lyr-reports" checked> Citizen reports</label>
+      <div id="wms-layers"></div>
+    </section>
+    <section>
+      <h4>Colour points by</h4>
+      <select id="color-mode">
+        <option value="vel">Speed (mm/yr)</option>
+        <option value="cum">Total movement up to the date below (mm)</option>
+      </select>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section>
+      <h4>Filters</h4>
+      <label class="toggle"><input type="checkbox" id="f-risk"> Only sinking faster than sea-level rise</label>
+      <label class="toggle"><input type="checkbox" id="f-low"> Only land below 10 m</label>
+    </section>
+    <section>
+      <h4>Date</h4>
+      <input type="range" id="date-slider" min="0" max="0" value="0">
+      <div class="date-label" id="date-label">–</div>
+    </section>
+    <section class="note" id="data-note"></section>
+  </aside>
+
+  <div class="mapwrap"><div id="map"></div></div>
+
+  <aside class="panel">
+    <div class="kpis">
+      <div class="card kpi"><div class="v" id="kpi-risk">–</div><div class="l">km² of land below 10 m sinking faster than the sea rises</div></div>
+      <div class="card kpi"><div class="v" id="kpi-fast">–</div><div class="l">fastest sinking, mm/yr (1st percentile)</div></div>
+    </div>
+    <div class="card" id="loc-card" hidden>
+      <h3>At your location</h3>
+      <div id="loc-text"></div>
+    </div>
+    <div class="card">
+      <h3 id="chart-title">Click a point on the map</h3>
+      <div class="sub" id="chart-sub">to see how far the ground there has moved since the first date</div>
+      <div class="chartbox"><canvas id="chart"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Neighbourhoods ranked by risk</h3>
+      <div class="sub">% of measured land below 10 m sinking faster than sea-level rise</div>
+      <div id="ranking"></div>
+    </div>
+    <div class="card">
+      <h3>Latest citizen reports</h3>
+      <div id="reports-list" class="sub">No reports yet</div>
+    </div>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kochi Ground Report</title>
+  <meta name="description" content="Report cracks, tilting or flooding in Kochi. No name or phone number is collected.">
+  <meta name="theme-color" content="#0A1016">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="css/report.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <img src="icons/icon.svg" alt="" class="logo">
+      <div>
+        <h1>Kochi Ground Report</h1>
+        <p>Report signs of ground sinking in Kochi: cracks, tilting or flooding. Please do not enter your name or phone number.</p>
+      </div>
+    </header>
+
+    <form id="form" novalidate>
+      <section class="card" id="q-location">
+        <h2><span class="n">1</span>Where is the problem?</h2>
+        <p class="hint">Stand at the place and record the location.</p>
+        <div id="miniMap" class="mini-map"></div>
+        <div class="loc-row">
+          <button type="button" class="btn-loc" id="gpsBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 3h-2.1A7 7 0 0 0 13 5.1V3h-2v2.1A7 7 0 0 0 5.1 11H3v2h2.1a7 7 0 0 0 5.9 5.9V21h2v-2.1a7 7 0 0 0 5.9-5.9H21v-2Zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg>
+            Use my location
+          </button>
+          <span class="loc-status" id="locStatus">No location yet</span>
+        </div>
+        <p class="hint">Or tap the map (or drag the pin) to place it exactly.</p>
+      </section>
+
+      <section class="card" id="q-problem">
+        <h2><span class="n">2</span>What do you see?</h2>
+        <div class="opts grid" data-name="problem"></div>
+        <input type="text" id="problemOther" class="text" maxlength="200" placeholder="Describe the problem" hidden>
+      </section>
+
+      <section class="card" id="q-since">
+        <h2><span class="n">3</span>Since when?</h2>
+        <div class="opts chips" data-name="since"></div>
+      </section>
+
+      <section class="card" id="q-severity">
+        <h2><span class="n">4</span>How serious is it?</h2>
+        <div class="opts sev" data-name="severity"></div>
+      </section>
+
+      <section class="card" id="q-worse">
+        <h2><span class="n">5</span>Is it getting worse?</h2>
+        <div class="opts chips" data-name="worse"></div>
+      </section>
+
+      <section class="card" id="q-photo">
+        <h2><span class="n">6</span>Photo <span class="opt-tag">optional</span></h2>
+        <p class="hint">Please do not photograph people’s faces.</p>
+        <label class="photo">
+          <input type="file" accept="image/*" capture="environment" id="photo">
+          <span id="photoText">Take or choose a photo</span>
+          <img id="photoPrev" alt="" hidden>
+        </label>
+      </section>
+
+      <section class="card" id="q-notes">
+        <h2><span class="n">7</span>Anything else? <span class="opt-tag">optional</span></h2>
+        <textarea id="notes" class="text" rows="3" maxlength="600" placeholder="For example: the crack got wider after the rains"></textarea>
+      </section>
+
+      <section class="card" id="q-consent">
+        <h2><span class="n">8</span>May this report (without any name) be shown on a public map?</h2>
+        <div class="opts chips" data-name="consent"></div>
+        <p class="err" id="consentMsg" hidden>Reports can only be sent if they may be shown on the map.</p>
+      </section>
+
+      <div class="send-bar">
+        <div class="progress"><span id="progText">0 of 7 answered</span><div class="bar"><i id="progBar"></i></div></div>
+        <button type="submit" class="send" id="send" disabled>Send report</button>
+      </div>
+      <p class="err center" id="sendErr" hidden></p>
+    </form>
+
+    <section class="card done" id="done" hidden>
+      <div class="tick"><svg viewBox="0 0 24 24"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg></div>
+      <h2>Received. Thank you.</h2>
+      <p class="hint">Your report is now on the Kochi Ground Watch map.</p>
+      <div id="doneSat" class="sat"></div>
+      <button type="button" class="send" id="again">Send another report</button>
+    </section>
+
+    <footer class="foot">Kochi Ground Watch · Sentinel-1 InSAR 2017–2024/25 · No names or phone numbers are collected.</footer>
+  </main>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="data/vectors.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# backups and superseded outputs
+backup_before_no_blue_2026-11-19/
+report/package/
+report/final_report/older/
+
+# private or generated at run time (dashboard v2)
+dashboard_v2/reports/
+dashboard_v2/certs/
+
+# not the student's own work (a classmate's design file, kept locally for reference)
+Dashboard_Design.md
+
+# Python / OS
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+Thumbs.db
+desktop.ini
+~$*
+
+# duplicate of report/package_v2/report_figures
+report/report_package.zip

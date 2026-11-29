@@ -1,0 +1,831 @@
+{
+ "layouts": {
+  "md": [
+   {
+    "h": 3,
+    "i": "56ec7d7e-6d40-4e50-a954-2be004711ffb",
+    "w": 4,
+    "x": 0,
+    "y": 0,
+    "moved": false,
+    "static": false
+   },
+   {
+    "h": 1,
+    "i": "3d123f03-75a5-433a-8850-0468c4efb208",
+    "w": 2,
+    "x": 4,
+    "y": 0,
+    "moved": false,
+    "static": false
+   },
+   {
+    "h": 1,
+    "i": "29d522a8-c389-4cb3-8776-0b7f11a0d318",
+    "w": 2,
+    "x": 4,
+    "y": 1,
+    "moved": false,
+    "static": false
+   },
+   {
+    "h": 3,
+    "i": "9d97ccd7-5dec-49e4-bc30-034f262197d0",
+    "w": 2,
+    "x": 4,
+    "y": 2,
+    "moved": false,
+    "static": false
+   },
+   {
+    "h": 2,
+    "i": "45122c5d-8b88-4d44-9398-cf58aaf230b3",
+    "w": 4,
+    "x": 0,
+    "y": 3,
+    "moved": false,
+    "static": false
+   },
+   {
+    "h": 2,
+    "i": "e183d298-788f-4eb4-956b-438917b48bcc",
+    "w": 6,
+    "x": 0,
+    "y": 5,
+    "moved": false,
+    "static": false
+   },
+   {
+    "h": 2,
+    "i": "df04c010-01b1-4a2d-9dce-a764ac57b9c3",
+    "w": 6,
+    "x": 0,
+    "y": 7,
+    "moved": false,
+    "static": false
+   }
+  ],
+  "xxs": [
+   {
+    "h": 3,
+    "i": "56ec7d7e-6d40-4e50-a954-2be004711ffb",
+    "w": 4,
+    "x": 0,
+    "y": 0,
+    "moved": false,
+    "static": false
+   },
+   {
+    "h": 1,
+    "i": "3d123f03-75a5-433a-8850-0468c4efb208",
+    "w": 2,
+    "x": 4,
+    "y": 0,
+    "moved": false,
+    "static": false
+   },
+   {
+    "h": 1,
+    "i": "29d522a8-c389-4cb3-8776-0b7f11a0d318",
+    "w": 2,
+    "x": 4,
+    "y": 1,
+    "moved": false,
+    "static": false
+   },
+   {
+    "h": 3,
+    "i": "9d97ccd7-5dec-49e4-bc30-034f262197d0",
+    "w": 2,
+    "x": 4,
+    "y": 2,
+    "moved": false,
+    "static": false
+   },
+   {
+    "h": 2,
+    "i": "45122c5d-8b88-4d44-9398-cf58aaf230b3",
+    "w": 4,
+    "x": 0,
+    "y": 3,
+    "moved": false,
+    "static": false
+   },
+   {
+    "h": 2,
+    "i": "e183d298-788f-4eb4-956b-438917b48bcc",
+    "w": 6,
+    "x": 0,
+    "y": 5,
+    "moved": false,
+    "static": false
+   },
+   {
+    "h": 2,
+    "i": "df04c010-01b1-4a2d-9dce-a764ac57b9c3",
+    "w": 6,
+    "x": 0,
+    "y": 7,
+    "moved": false,
+    "static": false
+   }
+  ]
+ },
+ "version": 1,
+ "widgets": [
+  {
+   "id": "56ec7d7e-6d40-4e50-a954-2be004711ffb",
+   "maps": [
+    {
+     "zoom": 11,
+     "mapId": "0d62aa50-4289-40bb-ab1e-79c348939cc8",
+     "units": "m",
+     "center": {
+      "x": 76.265,
+      "y": 9.955,
+      "crs": "EPSG:4326"
+     },
+     "groups": [],
+     "layers": [
+      {
+       "id": "60273e55-9df4-479b-9823-e3b61e2a7beb",
+       "name": "mapnik",
+       "type": "osm",
+       "group": "background",
+       "title": "Open Street Map",
+       "source": "osm",
+       "visibility": true
+      },
+      {
+       "id": "6ce20ce2-8bd3-415e-9120-02e78d392b98",
+       "name": "OpenTopoMap",
+       "type": "tileprovider",
+       "group": "background",
+       "title": "OpenTopoMap",
+       "source": "OpenTopoMap",
+       "provider": "OpenTopoMap",
+       "visibility": false
+      },
+      {
+       "id": "s2cloudless",
+       "url": "https://maps.geosolutionsgroup.com/geoserver/wms",
+       "name": "s2cloudless:s2cloudless",
+       "type": "wms",
+       "group": "background",
+       "title": "Sentinel-2 cloudless - https://s2maps.eu",
+       "format": "image/jpeg",
+       "thumbURL": "http://localhost/static/mapstorestyle/img/s2cloudless-s2cloudless.png",
+       "visibility": false
+      },
+      {
+       "id": "none",
+       "args": [
+        "Empty Background",
+        {
+         "visibility": false
+        }
+       ],
+       "name": "empty",
+       "type": "empty",
+       "group": "background",
+       "title": "Empty Background",
+       "source": "ol",
+       "visibility": false
+      },
+      {
+       "id": "66106daa-55e4-4a88-a37c-4d747e1d4250",
+       "url": "http://localhost/geoserver/ows",
+       "bbox": {
+        "crs": "EPSG:4326",
+        "bounds": {
+         "maxx": 76.33080391227688,
+         "maxy": 10.050897162997165,
+         "minx": 76.1987264471482,
+         "miny": 9.859425221666887
+        }
+       },
+       "name": "geonode:kochi_focus_movement_class",
+       "type": "wms",
+       "style": "",
+       "title": "Significant vertical movement - focus area 2017-2024",
+       "format": "image/png",
+       "search": {
+        "url": "http://localhost/geoserver/ows",
+        "type": "wfs"
+       },
+       "opacity": 0.7,
+       "tileSize": 512,
+       "queryable": false,
+       "visibility": true,
+       "featureInfo": {
+        "format": "TEMPLATE",
+        "template": "<div style=\"overflow-x:hidden\"><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">GRAY_INDEX:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['GRAY_INDEX']}</div></div></div>"
+       },
+       "defaultStyle": {
+        "name": "geonode:kochi_focus_movement_class",
+        "title": "Significant vertical movement"
+       },
+       "extendedParams": {
+        "pk": "32",
+        "alternate": "geonode:kochi_focus_movement_class"
+       }
+      },
+      {
+       "id": "c949d42f-bcfa-4e67-ade0-210411fe419c",
+       "url": "http://localhost/geoserver/ows",
+       "bbox": {
+        "crs": "EPSG:4326",
+        "bounds": {
+         "maxx": 76.33,
+         "maxy": 10.04988737038002,
+         "minx": 76.21179157058324,
+         "miny": 9.860211489415825
+        }
+       },
+       "name": "geonode:kochi_focus_risk_zones",
+       "type": "wms",
+       "style": "",
+       "title": "Confirmed risk zones - focus area",
+       "format": "image/png",
+       "search": {
+        "url": "http://localhost/geoserver/ows",
+        "type": "wfs"
+       },
+       "opacity": 1.0,
+       "tileSize": 512,
+       "visibility": true,
+       "featureInfo": {
+        "format": "TEMPLATE",
+        "template": "<div style=\"overflow-x:hidden\"><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">fid:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['fid']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">zone_id:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['zone_id']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">area_km2:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['area_km2']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">med_mm:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['med_mm']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">p10_mm:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['p10_mm']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">med_chk:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['med_chk']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">ground_m:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['ground_m']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">cut:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['cut']}</div></div></div>"
+       },
+       "defaultStyle": {
+        "name": "geonode:kochi_focus_risk_zones",
+        "title": "Confirmed: below 10 m and sinking > 5 mm/yr"
+       },
+       "extendedParams": {
+        "pk": "30",
+        "alternate": "geonode:kochi_focus_risk_zones"
+       }
+      },
+      {
+       "id": "26cce4ac-1435-45db-9a87-4f8537aeefec",
+       "url": "http://localhost/geoserver/ows",
+       "bbox": {
+        "crs": "EPSG:4326",
+        "bounds": {
+         "maxx": 76.33,
+         "maxy": 10.05,
+         "minx": 76.2,
+         "miny": 9.86
+        }
+       },
+       "name": "geonode:kochi_focus_area",
+       "type": "wms",
+       "style": "",
+       "title": "Focus area - the sinking coast",
+       "format": "image/png",
+       "search": {
+        "url": "http://localhost/geoserver/ows",
+        "type": "wfs"
+       },
+       "opacity": 1.0,
+       "tileSize": 512,
+       "queryable": false,
+       "visibility": true,
+       "featureInfo": {
+        "format": "TEMPLATE",
+        "template": "<div style=\"overflow-x:hidden\"><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">fid:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['fid']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">name:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['name']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">note:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['note']}</div></div></div>"
+       },
+       "defaultStyle": {
+        "name": "geonode:kochi_focus_area",
+        "title": "Focus area"
+       },
+       "extendedParams": {
+        "pk": "34",
+        "alternate": "geonode:kochi_focus_area"
+       }
+      },
+      {
+       "id": "526bb2a1-e4ad-4bb9-97da-86b56e7aea92",
+       "url": "http://localhost/geoserver/ows",
+       "bbox": {
+        "crs": "EPSG:4326",
+        "bounds": {
+         "maxx": 76.41832671521846,
+         "maxy": 10.168275172355681,
+         "minx": 76.26213935061492,
+         "miny": 9.962178815302485
+        }
+       },
+       "name": "geonode:kochi_validation_sites",
+       "type": "wms",
+       "style": "",
+       "title": "Validation sites",
+       "format": "image/png",
+       "search": {
+        "url": "http://localhost/geoserver/ows",
+        "type": "wfs"
+       },
+       "opacity": 1.0,
+       "tileSize": 512,
+       "visibility": true,
+       "featureInfo": {
+        "format": "TEMPLATE",
+        "template": "<div style=\"overflow-x:hidden\"><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">fid:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['fid']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">name:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['name']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">check:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['check']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">result:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['result']}</div></div></div>"
+       },
+       "defaultStyle": {
+        "name": "geonode:kochi_validation_sites",
+        "title": "Validation sites"
+       },
+       "extendedParams": {
+        "pk": "9",
+        "alternate": "geonode:kochi_validation_sites"
+       }
+      },
+      {
+       "id": "e0d97c43-90d2-4105-905e-c74cc1d8d508",
+       "url": "http://localhost/geoserver/ows",
+       "bbox": {
+        "crs": "EPSG:4326",
+        "bounds": {
+         "maxx": 76.35558354087561,
+         "maxy": 10.036950620030854,
+         "minx": 76.21131612656254,
+         "miny": 9.788244816205196
+        }
+       },
+       "name": "geonode:kochi_areas",
+       "type": "wms",
+       "style": "",
+       "title": "Neighbourhood ranking (17 named areas)",
+       "format": "image/png",
+       "search": {
+        "url": "http://localhost/geoserver/ows",
+        "type": "wfs"
+       },
+       "opacity": 1.0,
+       "tileSize": 512,
+       "visibility": true,
+       "featureInfo": {
+        "format": "TEMPLATE",
+        "template": "<div style=\"overflow-x:hidden\"><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">fid:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['fid']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">rank:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['rank']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">name:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['name']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">n_pts:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['n_pts']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">med_mm:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['med_mm']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">p10_mm:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['p10_mm']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">low_pct:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['low_pct']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">risk_pct:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['risk_pct']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">hc_pct:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['hc_pct']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">med_p1:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['med_p1']}</div></div><div class=\"row\"><div class=\"col-xs-6\" style=\"font-weight: bold; word-wrap: break-word;\">cum_end:</div>                             <div class=\"col-xs-6\" style=\"word-wrap: break-word;\">${properties['cum_end']}</div></div></div>"
+       },
+       "defaultStyle": {
+        "name": "geonode:kochi_areas",
+        "title": "Named areas, median vertical velocity"
+       },
+       "extendedParams": {
+        "pk": "14",
+        "alternate": "geonode:kochi_areas"
+       }
+      }
+     ],
+     "maxExtent": [
+      -20037508.34,
+      -20037508.34,
+      20037508.34,
+      20037508.34
+     ],
+     "mapOptions": {},
+     "projection": "EPSG:3857"
+    }
+   ],
+   "title": "Focus area: the sinking coast",
+   "dataGrid": {
+    "h": 3,
+    "w": 4,
+    "x": 0,
+    "y": 0
+   },
+   "widgetType": "map",
+   "selectedMapId": "0d62aa50-4289-40bb-ab1e-79c348939cc8"
+  },
+  {
+   "id": "3d123f03-75a5-433a-8850-0468c4efb208",
+   "layer": {
+    "id": "c33a5d78-7320-499f-a992-5e857c7cbf27",
+    "url": "http://localhost/geoserver/ows",
+    "bbox": {
+     "crs": "EPSG:4326",
+     "bounds": {
+      "maxx": 76.42228471563918,
+      "maxy": 10.172228932730167,
+      "minx": 76.20171761780718,
+      "miny": 9.860211489415825
+     }
+    },
+    "name": "geonode:kochi_risk_zones_confirmed",
+    "type": "wms",
+    "style": "",
+    "title": "Confirmed risk zones (headline)",
+    "format": "image/png",
+    "search": {
+     "url": "http://localhost/geoserver/ows",
+     "type": "wfs"
+    },
+    "tileSize": 512,
+    "visibility": true
+   },
+   "title": "Confirmed land at risk: whole study area (below 10 m, sinking > 5 mm/yr)",
+   "series": [
+    {
+     "dataKey": "Sum(area_km2)"
+    }
+   ],
+   "mapSync": false,
+   "options": {
+    "seriesOptions": [
+     {
+      "uom": "km2"
+     }
+    ],
+    "aggregateFunction": "Sum",
+    "aggregationAttribute": "area_km2"
+   },
+   "dataGrid": {
+    "h": 1,
+    "w": 2,
+    "x": 4,
+    "y": 0
+   },
+   "widgetType": "counter",
+   "counterOpts": {
+    "format": ".1f"
+   }
+  },
+  {
+   "id": "29d522a8-c389-4cb3-8776-0b7f11a0d318",
+   "layer": {
+    "id": "4bb797e1-76d0-4fd7-81c0-2e2373e2d1b2",
+    "url": "http://localhost/geoserver/ows",
+    "bbox": {
+     "crs": "EPSG:4326",
+     "bounds": {
+      "maxx": 76.33,
+      "maxy": 10.04988737038002,
+      "minx": 76.21179157058324,
+      "miny": 9.860211489415825
+     }
+    },
+    "name": "geonode:kochi_focus_risk_zones",
+    "type": "wms",
+    "style": "",
+    "title": "Confirmed risk zones - focus area",
+    "format": "image/png",
+    "search": {
+     "url": "http://localhost/geoserver/ows",
+     "type": "wfs"
+    },
+    "tileSize": 512,
+    "visibility": true
+   },
+   "title": "Confirmed land at risk: inside the focus area",
+   "series": [
+    {
+     "dataKey": "Sum(area_km2)"
+    }
+   ],
+   "mapSync": false,
+   "options": {
+    "seriesOptions": [
+     {
+      "uom": "km2"
+     }
+    ],
+    "aggregateFunction": "Sum",
+    "aggregationAttribute": "area_km2"
+   },
+   "dataGrid": {
+    "h": 1,
+    "w": 2,
+    "x": 4,
+    "y": 1
+   },
+   "widgetType": "counter",
+   "counterOpts": {
+    "format": ".1f"
+   }
+  },
+  {
+   "id": "9d97ccd7-5dec-49e4-bc30-034f262197d0",
+   "title": "Median vertical movement by neighbourhood (mm/yr), most sinking first",
+   "charts": [
+    {
+     "name": "Chart-1",
+     "legend": false,
+     "traces": [
+      {
+       "id": "54b2e540-f9de-4890-9a20-a4037b28938b",
+       "name": "Median vertical movement by neighbourhood (mm/yr), most sinking first",
+       "type": "bar",
+       "layer": {
+        "id": "42024830-10c6-4cdf-9790-01a5171db6ae",
+        "url": "http://localhost/geoserver/ows",
+        "bbox": {
+         "crs": "EPSG:4326",
+         "bounds": {
+          "maxx": 76.35558354087561,
+          "maxy": 10.036950620030854,
+          "minx": 76.21131612656254,
+          "miny": 9.863244932623365
+         }
+        },
+        "name": "geonode:kochi_projection_2050",
+        "type": "wms",
+        "style": "",
+        "title": "If trends continue - relative sea-level rise by 2030 and 2050",
+        "format": "image/png",
+        "search": {
+         "url": "http://localhost/geoserver/ows",
+         "type": "wfs"
+        },
+        "tileSize": 512,
+        "visibility": true
+       },
+       "style": {
+        "line": {
+         "color": "rgb(0, 0, 0)",
+         "width": 0
+        },
+        "marker": {
+         "color": "#D6604D"
+        },
+        "msMode": "simple"
+       },
+       "sortBy": "groupBy",
+       "options": {
+        "aggregateFunction": "Average",
+        "groupByAttributes": "label",
+        "aggregationAttribute": "land_mm"
+       },
+       "geomProp": "geom"
+      }
+     ],
+     "chartId": "1643bcc9-b691-471e-a33c-273fd4b1168c",
+     "cartesian": true,
+     "xAxisOpts": [
+      {
+       "id": 0,
+       "hide": false,
+       "type": "category",
+       "angle": -45
+      }
+     ],
+     "yAxisOpts": [
+      {
+       "id": 0,
+       "hide": false
+      }
+     ]
+    }
+   ],
+   "mapSync": true,
+   "dataGrid": {
+    "h": 3,
+    "w": 2,
+    "x": 4,
+    "y": 2
+   },
+   "widgetType": "chart",
+   "dependenciesMap": {
+    "zoom": "widgets[56ec7d7e-6d40-4e50-a954-2be004711ffb].maps[0d62aa50-4289-40bb-ab1e-79c348939cc8].zoom",
+    "center": "widgets[56ec7d7e-6d40-4e50-a954-2be004711ffb].maps[0d62aa50-4289-40bb-ab1e-79c348939cc8].center",
+    "viewport": "widgets[56ec7d7e-6d40-4e50-a954-2be004711ffb].maps[0d62aa50-4289-40bb-ab1e-79c348939cc8].viewport"
+   },
+   "selectedChartId": "1643bcc9-b691-471e-a33c-273fd4b1168c",
+   "selectedTraceId": "54b2e540-f9de-4890-9a20-a4037b28938b"
+  },
+  {
+   "id": "45122c5d-8b88-4d44-9398-cf58aaf230b3",
+   "title": "Year by year: average movement since the 2017 dry season, pixels in view (mm)",
+   "charts": [
+    {
+     "name": "Chart-1",
+     "legend": false,
+     "traces": [
+      {
+       "id": "5f1e2d28-724a-4199-81c0-1d8a22119c54",
+       "name": "Year by year: average movement since the 2017 dry season, pixels in view (mm)",
+       "type": "bar",
+       "layer": {
+        "id": "1f8ed3fb-6334-413d-8a95-8e29f57058fe",
+        "url": "http://localhost/geoserver/ows",
+        "bbox": {
+         "crs": "EPSG:4326",
+         "bounds": {
+          "maxx": 76.33036550220126,
+          "maxy": 10.050123249417704,
+          "minx": 76.21105093011997,
+          "miny": 9.860205803492578
+         }
+        },
+        "name": "geonode:kochi_focus_yearly_80m",
+        "type": "wms",
+        "style": "",
+        "title": "Year by year at 80 m - movement since the 2017 dry season (focus area)",
+        "format": "image/png",
+        "search": {
+         "url": "http://localhost/geoserver/ows",
+         "type": "wfs"
+        },
+        "tileSize": 512,
+        "visibility": true
+       },
+       "style": {
+        "line": {
+         "color": "rgb(0, 0, 0)",
+         "width": 0
+        },
+        "marker": {
+         "color": "#B2182B"
+        },
+        "msMode": "simple"
+       },
+       "sortBy": "groupBy",
+       "options": {
+        "aggregateFunction": "Average",
+        "groupByAttributes": "season",
+        "aggregationAttribute": "cum_mm"
+       },
+       "geomProp": "geom"
+      }
+     ],
+     "chartId": "0fc719ff-4d0a-456f-8d92-18efffbe8900",
+     "cartesian": true,
+     "xAxisOpts": [
+      {
+       "id": 0,
+       "hide": false,
+       "type": "category",
+       "angle": -45
+      }
+     ],
+     "yAxisOpts": [
+      {
+       "id": 0,
+       "hide": false
+      }
+     ]
+    }
+   ],
+   "mapSync": true,
+   "dataGrid": {
+    "h": 2,
+    "w": 4,
+    "x": 0,
+    "y": 3
+   },
+   "widgetType": "chart",
+   "dependenciesMap": {
+    "zoom": "widgets[56ec7d7e-6d40-4e50-a954-2be004711ffb].maps[0d62aa50-4289-40bb-ab1e-79c348939cc8].zoom",
+    "center": "widgets[56ec7d7e-6d40-4e50-a954-2be004711ffb].maps[0d62aa50-4289-40bb-ab1e-79c348939cc8].center",
+    "viewport": "widgets[56ec7d7e-6d40-4e50-a954-2be004711ffb].maps[0d62aa50-4289-40bb-ab1e-79c348939cc8].viewport"
+   },
+   "selectedChartId": "0fc719ff-4d0a-456f-8d92-18efffbe8900",
+   "selectedTraceId": "5f1e2d28-724a-4199-81c0-1d8a22119c54"
+  },
+  {
+   "id": "e183d298-788f-4eb4-956b-438917b48bcc",
+   "title": "If trends continue: relative sea-level rise by 2050 (cm); the sea alone gives 4.4 cm",
+   "charts": [
+    {
+     "name": "Chart-1",
+     "legend": false,
+     "traces": [
+      {
+       "id": "e52fa2cf-1a59-42be-86fa-d16fa8535b03",
+       "name": "If trends continue: relative sea-level rise by 2050 (cm); the sea alone gives 4.4 cm",
+       "type": "bar",
+       "layer": {
+        "id": "42024830-10c6-4cdf-9790-01a5171db6ae",
+        "url": "http://localhost/geoserver/ows",
+        "bbox": {
+         "crs": "EPSG:4326",
+         "bounds": {
+          "maxx": 76.35558354087561,
+          "maxy": 10.036950620030854,
+          "minx": 76.21131612656254,
+          "miny": 9.863244932623365
+         }
+        },
+        "name": "geonode:kochi_projection_2050",
+        "type": "wms",
+        "style": "",
+        "title": "If trends continue - relative sea-level rise by 2030 and 2050",
+        "format": "image/png",
+        "search": {
+         "url": "http://localhost/geoserver/ows",
+         "type": "wfs"
+        },
+        "tileSize": 512,
+        "visibility": true
+       },
+       "style": {
+        "line": {
+         "color": "rgb(0, 0, 0)",
+         "width": 0
+        },
+        "marker": {
+         "color": "#8E0D1F"
+        },
+        "msMode": "simple"
+       },
+       "sortBy": "groupBy",
+       "options": {
+        "aggregateFunction": "Average",
+        "groupByAttributes": "label",
+        "aggregationAttribute": "rslr50_cm"
+       },
+       "geomProp": "geom"
+      }
+     ],
+     "chartId": "0c093647-c91d-45e4-b73f-2394bb02030e",
+     "cartesian": true,
+     "xAxisOpts": [
+      {
+       "id": 0,
+       "hide": false,
+       "type": "category",
+       "angle": -45
+      }
+     ],
+     "yAxisOpts": [
+      {
+       "id": 0,
+       "hide": false
+      }
+     ]
+    }
+   ],
+   "mapSync": true,
+   "dataGrid": {
+    "h": 2,
+    "w": 6,
+    "x": 0,
+    "y": 5
+   },
+   "widgetType": "chart",
+   "dependenciesMap": {
+    "zoom": "widgets[56ec7d7e-6d40-4e50-a954-2be004711ffb].maps[0d62aa50-4289-40bb-ab1e-79c348939cc8].zoom",
+    "center": "widgets[56ec7d7e-6d40-4e50-a954-2be004711ffb].maps[0d62aa50-4289-40bb-ab1e-79c348939cc8].center",
+    "viewport": "widgets[56ec7d7e-6d40-4e50-a954-2be004711ffb].maps[0d62aa50-4289-40bb-ab1e-79c348939cc8].viewport"
+   },
+   "selectedChartId": "0c093647-c91d-45e4-b73f-2394bb02030e",
+   "selectedTraceId": "e52fa2cf-1a59-42be-86fa-d16fa8535b03"
+  },
+  {
+   "id": "df04c010-01b1-4a2d-9dce-a764ac57b9c3",
+   "layer": {
+    "id": "79f3aed9-b70e-4e38-a6a3-fa00f9d575a1",
+    "url": "http://localhost/geoserver/ows",
+    "bbox": {
+     "crs": "EPSG:4326",
+     "bounds": {
+      "maxx": 76.35558354087561,
+      "maxy": 10.036950620030854,
+      "minx": 76.21131612656254,
+      "miny": 9.788244816205196
+     }
+    },
+    "name": "geonode:kochi_areas",
+    "type": "wms",
+    "style": "",
+    "title": "Neighbourhood ranking (17 named areas)",
+    "format": "image/png",
+    "search": {
+     "url": "http://localhost/geoserver/ows",
+     "type": "wfs"
+    },
+    "tileSize": 512,
+    "visibility": true
+   },
+   "title": "Neighbourhood ranking. med_mm: median mm/yr. p10_mm: fastest tenth. risk_pct: % of low land above the 1.75 mm/yr threshold (upper bound). hc_pct: % sinking > 5 mm/yr",
+   "mapSync": true,
+   "options": {
+    "propertyName": [
+     "rank",
+     "name",
+     "n_pts",
+     "med_mm",
+     "p10_mm",
+     "low_pct",
+     "risk_pct",
+     "hc_pct"
+    ]
+   },
+   "dataGrid": {
+    "h": 2,
+    "w": 6,
+    "x": 0,
+    "y": 7
+   },
+   "geomProp": "geom",
+   "widgetType": "table",
+   "dependenciesMap": {
+    "zoom": "widgets[56ec7d7e-6d40-4e50-a954-2be004711ffb].maps[0d62aa50-4289-40bb-ab1e-79c348939cc8].zoom",
+    "center": "widgets[56ec7d7e-6d40-4e50-a954-2be004711ffb].maps[0d62aa50-4289-40bb-ab1e-79c348939cc8].center",
+    "viewport": "widgets[56ec7d7e-6d40-4e50-a954-2be004711ffb].maps[0d62aa50-4289-40bb-ab1e-79c348939cc8].viewport"
+   }
+  }
+ ]
+}

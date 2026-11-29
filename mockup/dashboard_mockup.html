@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kochi Ground Movement Portal — mockup</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root {
+    --navy: #0E2A3B; --navy2: #163A4F; --sand: #F3EFE7; --card: #FFFDF8; --line: #DDD5C6;
+    --ink: #0E2A3B; --body: #34495A; --muted: #5C6B77; --accent: #A8471F; --orange: #F2A65A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 2400px; height: 1240px; background: #DCE3E8; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--body); display: flex; gap: 40px; padding: 30px; }
+  .desk { width: 1880px; height: 1180px; background: var(--sand); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(14,42,59,.25); }
+  header { background: var(--navy); color: var(--sand); height: 72px; display: flex; align-items: center; padding: 0 28px; gap: 28px; }
+  header .logo { font-weight: 800; font-size: 24px; letter-spacing: .3px; }
+  header .logo span { color: var(--orange); }
+  header nav { display: flex; gap: 6px; margin-left: 24px; }
+  header nav a { color: #C5D6E0; font-size: 16px; padding: 8px 16px; border-radius: 8px; text-decoration: none; }
+  header nav a.on { background: var(--navy2); color: #fff; font-weight: 600; }
+  header .hright { margin-left: auto; font-size: 14px; color: #C5D6E0; display: flex; gap: 14px; align-items: center; } header .unused { margin-left: auto; font-size: 14px; color: #C5D6E0; display: flex; gap: 14px; align-items: center; }
+  header .pill { border: 1px solid #3B6A86; border-radius: 99px; padding: 5px 12px; }
+  .main { flex: 1; display: grid; grid-template-columns: 290px 1fr 440px; min-height: 0; }
+  .side { background: var(--card); border-right: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 18px; overflow: hidden; }
+  h4 { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .layer { display: flex; align-items: center; gap: 10px; font-size: 15px; padding: 7px 0; border-bottom: 1px solid #EEE8DC; }
+  .cb { width: 18px; height: 18px; border-radius: 4px; border: 2px solid var(--navy); display: grid; place-items: center; font-size: 12px; color: #fff; }
+  .cb.on { background: var(--navy); }
+  .sw { width: 14px; height: 14px; border-radius: 3px; margin-left: auto; }
+  .bar { height: 14px; border-radius: 4px; background: linear-gradient(90deg, #B2182B, #EF8A62, #FDDBC7, #F0F0EE, #D1E5F0, #67A9CF, #2166AC); }
+  .ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .toggle { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .sw2 { width: 40px; height: 22px; border-radius: 99px; background: var(--accent); position: relative; flex: none; }
+  .sw2::after { content: ""; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .slider { height: 6px; background: #E5DFD2; border-radius: 3px; position: relative; margin: 14px 4px 6px; }
+  .slider .fill { position: absolute; left: 0; width: 100%; height: 6px; background: var(--navy); border-radius: 3px; }
+  .slider .k { position: absolute; top: -6px; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); }
+  .mapwrap { position: relative; }
+  #map { position: absolute; inset: 0; }
+  .maptools { position: absolute; top: 16px; left: 60px; z-index: 500; display: flex; gap: 8px; }
+  .maptools div { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14px; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .maptools .on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .zlabel { background: rgba(178,24,43,.92); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 8px; border-radius: 6px; white-space: nowrap; border: none; box-shadow: none; }
+  .leaflet-popup-content { margin: 14px 16px; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .pop h5 { font-size: 15px; color: var(--ink); margin-bottom: 6px; }
+  .pop table { font-size: 13px; border-collapse: collapse; }
+  .pop td { padding: 2px 10px 2px 0; }
+  .pop td:last-child { font-weight: 700; color: var(--ink); }
+  .pop .risk { margin-top: 8px; display: inline-block; background: #B2182B; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+  .right { background: var(--sand); border-left: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kpi .v { font-size: 30px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+  .kpi .l { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+  .card h3 { font-size: 15px; color: var(--ink); margin-bottom: 8px; }
+  .card .sub { font-size: 12px; color: var(--muted); }
+  .rank { display: grid; grid-template-columns: 130px 1fr 52px; align-items: center; gap: 8px; font-size: 13px; margin: 6px 0; }
+  .rank .b { height: 12px; border-radius: 3px; background: #EF8A62; }
+  .rank .n { text-align: right; font-weight: 700; color: var(--ink); }
+  .rep { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; padding: 7px 0; border-bottom: 1px solid #EEE8DC; }
+  .rep:last-child { border-bottom: none; }
+  .tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; color: #fff; white-space: nowrap; }
+  .watermark { position: absolute; z-index: 600; bottom: 14px; left: 14px; background: rgba(14,42,59,.88); color: #fff; font-size: 14px; padding: 8px 12px; border-radius: 8px; }
+  /* phone */
+  .phone { width: 420px; height: 860px; align-self: center; background: #111; border-radius: 52px; padding: 14px; box-shadow: 0 10px 40px rgba(14,42,59,.35); position: relative; }
+  .screen { width: 100%; height: 100%; background: var(--sand); border-radius: 40px; overflow: hidden; display: flex; flex-direction: column; }
+  .notch { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 140px; height: 28px; background: #111; border-radius: 0 0 16px 16px; z-index: 5; }
+  .ph-top { background: var(--navy); color: #fff; padding: 46px 20px 14px; }
+  .ph-top .t { font-size: 19px; font-weight: 800; }
+  .ph-top .s { font-size: 13px; color: #C5D6E0; margin-top: 2px; }
+  #minimap { height: 230px; }
+  .ph-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .here { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+  .here b { color: var(--accent); font-size: 20px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opt { border: 2px solid var(--line); background: var(--card); border-radius: 10px; padding: 10px; font-size: 14px; text-align: center; color: var(--ink); }
+  .opt.on { border-color: var(--accent); background: #FBEDE6; font-weight: 700; }
+  .photo { height: 70px; border: 2px dashed #C9BFAE; border-radius: 10px; display: grid; place-items: center; font-size: 14px; color: var(--muted); }
+  .gps { font-size: 13px; color: var(--muted); }
+  .btn { background: var(--accent); color: #fff; text-align: center; font-weight: 800; font-size: 16px; padding: 13px; border-radius: 12px; }
+  .caption { position: absolute; left: 30px; bottom: 6px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="desk">
+  <header>
+    <div class="logo">Kochi Ground Movement <span>Portal</span></div>
+    <nav><a class="on" href="#">Map</a><a href="#">Dashboard</a><a href="#">GeoStory</a><a href="#">Data &amp; services</a></nav>
+    <div class="hright"><span class="pill">Sentinel‑1 InSAR · 2017–2024</span><span>GeoNode + GeoServer · WMS / WFS</span></div>
+  </header>
+  <div class="main">
+    <aside class="side">
+      <div>
+        <h4>Layers</h4>
+        <div class="layer"><div class="cb on">✓</div>Ground movement (mm/yr)<div class="sw" style="background:#EF8A62"></div></div>
+        <div class="layer"><div class="cb on">✓</div>Risk zones<div class="sw" style="background:rgba(178,24,43,.35);border:2px solid #B2182B"></div></div>
+        <div class="layer"><div class="cb">&nbsp;</div>Elevation below 10 m<div class="sw" style="background:#9ECAE1"></div></div>
+        <div class="layer"><div class="cb on">✓</div>Citizen reports<div class="sw" style="background:#0E2A3B;border-radius:50%"></div></div>
+        <div class="layer"><div class="cb">&nbsp;</div>Reclaimed land<div class="sw" style="background:#D8C3A5"></div></div>
+        <div class="layer"><div class="cb">&nbsp;</div>Ward boundaries<div class="sw" style="border:2px solid #5C6B77"></div></div>
+      </div>
+      <div>
+        <h4>Legend · vertical movement</h4>
+        <div class="bar"></div>
+        <div class="ticks"><span>−10</span><span>−5</span><span>0</span><span>+5 mm/yr</span></div>
+        <div class="ticks"><span>sinking</span><span>rising</span></div>
+      </div>
+      <div>
+        <h4>Filters</h4>
+        <div class="toggle"><div class="sw2"></div>Only sinking faster than sea-level rise (1.75 mm/yr)</div>
+        <div style="height:12px"></div>
+        <div class="toggle"><div class="sw2"></div>Only land below 10 m</div>
+      </div>
+      <div>
+        <h4>Time period</h4>
+        <div class="slider"><div class="fill"></div><div class="k" style="left:-6px"></div><div class="k" style="right:-6px"></div></div>
+        <div class="ticks"><span>2017</span><span>2020</span><span>2024</span></div>
+      </div>
+      <div class="card" style="font-size:13px;line-height:1.45">
+        <b style="color:var(--ink)">Data:</b> Sentinel‑1 (ESA/ASF), processed with ASF HyP3 + MintPy SBAS · Copernicus DEM 30 m · OpenStreetMap
+      </div>
+    </aside>
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div class="maptools"><div class="on">Movement</div><div>Swipe 2017 ↔ 2024</div><div>Measure</div><div>⌖ My location</div></div>
+      <div class="watermark">CONCEPT MOCKUP · all values illustrative, not results</div>
+    </div>
+    <div class="right">
+      <div class="kpis">
+        <div class="card kpi"><div class="v">12 km²</div><div class="l">Land below 10 m sinking faster than the sea rises (example)</div></div>
+        <div class="card kpi"><div class="v">− 8.0</div><div class="l">Fastest sinking, mm/yr (example)</div></div>
+      </div>
+      <div class="card">
+        <h3>Selected point · Willingdon Island</h3>
+        <div class="sub">Cumulative vertical movement since 2017 (mm), example curve</div>
+        <svg id="ts" width="400" height="190" viewBox="0 0 400 190"></svg>
+      </div>
+      <div class="card">
+        <h3>Areas ranked by share at risk</h3>
+        <div class="sub">% of each area below 10 m sinking &gt; 1.75 mm/yr (example)</div>
+        <div id="ranks" style="margin-top:6px"></div>
+      </div>
+      <div class="card">
+        <h3>Latest citizen reports</h3>
+        <div class="rep"><span class="tag" style="background:#A8471F">Wall crack</span><div>Mattancherry · 2 days ago · photo</div></div>
+        <div class="rep"><span class="tag" style="background:#2166AC">Waterlogging</span><div>Marine Drive · 4 days ago · photo</div></div>
+        <div class="rep"><span class="tag" style="background:#5C6B77">Road sinking</span><div>Vypin · 1 week ago · photo</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="phone">
+  <div class="notch"></div>
+  <div class="screen">
+    <div class="ph-top"><div class="t">Report a ground problem</div><div class="s">Kochi Ground Movement Portal · mobile</div></div>
+    <div id="minimap"></div>
+    <div class="ph-body">
+      <div class="here">Your location: <b>about −5 mm/yr</b><br><span style="color:var(--muted);font-size:13px">sinking · inside a risk zone (example)</span></div>
+      <div class="opts"><div class="opt on">Wall crack</div><div class="opt">Tilting</div><div class="opt">Waterlogging</div><div class="opt">Road sinking</div></div>
+      <div class="photo">📷 Add photo</div>
+      <div class="gps">📍 GPS 9.9480° N, 76.2760° E · auto</div>
+      <div class="btn">Submit report</div>
+    </div>
+  </div>
+</div>
+<div class="caption">Concept mockup of the planned portal. Basemap © Esri, © OpenStreetMap contributors. Movement values are simulated for illustration only.</div>
+
+<script>
+// Deterministic pseudo-random numbers so the mockup is reproducible.
+let seed = 42;
+function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+function gauss() { return Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd()); }
+
+// Illustrative areas: [lat0, lat1, lon0, lon1, mean mm/yr, n points]
+const areas = [
+  [9.947, 9.972, 76.239, 76.259, -3.5, 260],   // Fort Kochi / Mattancherry
+  [9.938, 9.957, 76.265, 76.284, -6.5, 220],   // Willingdon Island
+  [9.962, 9.995, 76.281, 76.297, -4.0, 300],   // Ernakulam centre / Marine Drive
+  [9.950, 10.025, 76.298, 76.330, -1.0, 520],  // Ernakulam east
+  [9.985, 10.040, 76.218, 76.232, -4.5, 200],  // Vypin
+];
+function color(v) {
+  const stops = [[-10,'#B2182B'],[-6,'#EF8A62'],[-3,'#FDDBC7'],[-1,'#F0F0EE'],[1,'#D1E5F0'],[3,'#67A9CF'],[5,'#2166AC']];
+  for (let i = stops.length - 1; i >= 0; i--) if (v >= stops[i][0]) return stops[i][1];
+  return stops[0][1];
+}
+const map = L.map('map', { zoomControl: true, attributionControl: true }).setView([9.968, 76.274], 14);
+const tiles = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+const labels = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
+L.tileLayer(tiles, { attribution: 'Basemap © Esri, HERE, Garmin, © OpenStreetMap contributors', maxZoom: 16 }).addTo(map);
+L.tileLayer(labels, { maxZoom: 16, pane: 'shadowPane' }).addTo(map);
+
+// Example risk zones (hand-drawn outlines for the mockup).
+const zones = [
+  [[9.9585,76.2640],[9.9590,76.2800],[9.9480,76.2860],[9.9365,76.2830],[9.9370,76.2650]],
+  [[9.9930,76.2765],[9.9930,76.2830],[9.9720,76.2850],[9.9720,76.2790]],
+];
+zones.forEach(z => L.polygon(z, { color: '#B2182B', weight: 3, dashArray: '8 6', fillColor: '#B2182B', fillOpacity: 0.12 }).addTo(map));
+L.marker([9.9612, 76.2650], { icon: L.divIcon({ className: 'zlabel', html: 'Risk zone · Willingdon Island', iconSize: null }) }).addTo(map);
+L.marker([9.9945, 76.2800], { icon: L.divIcon({ className: 'zlabel', html: 'Risk zone · Marine Drive', iconSize: null }) }).addTo(map);
+
+areas.forEach(([a0, a1, o0, o1, m, n]) => {
+  for (let i = 0; i < n; i++) {
+    const lat = a0 + rnd() * (a1 - a0), lon = o0 + rnd() * (o1 - o0);
+    const v = m + gauss() * 1.6;
+    L.circleMarker([lat, lon], { radius: 3.4, stroke: false, fillColor: color(v), fillOpacity: 0.95 }).addTo(map);
+  }
+});
+// Citizen reports
+[[9.9580,76.2560],[9.9790,76.2870],[10.0050,76.2250],[9.9420,76.2700]].forEach(p =>
+  L.circleMarker(p, { radius: 8, color: '#fff', weight: 3, fillColor: '#0E2A3B', fillOpacity: 1 }).addTo(map));
+
+const sel = [9.9480, 76.2760];
+L.circleMarker(sel, { radius: 10, color: '#0E2A3B', weight: 3, fillColor: '#B2182B', fillOpacity: 1 }).addTo(map)
+  .bindPopup(`<div class="pop"><h5>Point 10423 · Willingdon Island</h5><table>
+    <tr><td>Movement</td><td>−6.8 mm/yr</td></tr>
+    <tr><td>Since 2017</td><td>−48 mm</td></tr>
+    <tr><td>Elevation</td><td>2.1 m</td></tr>
+    <tr><td>Land type</td><td>Reclaimed</td></tr></table>
+    <span class="risk">HIGH RISK · example</span></div>`, { maxWidth: 260, autoClose: false }).openPopup();
+
+// Mini map on the phone
+const mm = L.map('minimap', { zoomControl: false, attributionControl: false }).setView(sel, 15);
+L.tileLayer(tiles, { maxZoom: 16 }).addTo(mm);
+L.tileLayer(labels, { maxZoom: 16, pane: 'shadowPane' }).addTo(mm);
+L.polygon(zones[0], { color: '#B2182B', weight: 2, dashArray: '6 5', fillColor: '#B2182B', fillOpacity: 0.12 }).addTo(mm);
+L.circleMarker(sel, { radius: 10, color: '#fff', weight: 4, fillColor: '#2166AC', fillOpacity: 1 }).addTo(mm);
+
+// Time-series chart (example curve)
+(function () {
+  const svg = document.getElementById('ts');
+  const W = 400, H = 190, l = 44, r = 10, t = 10, b = 30;
+  const yMin = -60, yMax = 10;
+  const X = i => l + (W - l - r) * i / 95, Y = v => t + (H - t - b) * (yMax - v) / (yMax - yMin);
+  let s = '';
+  [0, -20, -40, -60].forEach(v => {
+    s += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E5DFD2"/>`;
+    s += `<text x="${l - 8}" y="${Y(v) + 4}" font-size="11" fill="#5C6B77" text-anchor="end">${v}</text>`;
+  });
+  ['2017', '2019', '2021', '2023'].forEach((yr, k) => s += `<text x="${X(k * 24)}" y="${H - 8}" font-size="11" fill="#5C6B77" text-anchor="middle">${yr}</text>`);
+  let pts = [], trend = '';
+  seed = 7;
+  for (let i = 0; i < 96; i++) {
+    const v = -0.57 * i + 3 * Math.sin(i / 1.9) + gauss() * 1.5;
+    pts.push(`${X(i).toFixed(1)},${Y(v).toFixed(1)}`);
+  }
+  s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(95)}" y2="${Y(-54)}" stroke="#B2182B" stroke-width="2" stroke-dasharray="5 4"/>`;
+  s += `<polyline points="${pts.join(' ')}" fill="none" stroke="#0E2A3B" stroke-width="2"/>`;
+  s += `<text x="${X(60)}" y="${Y(-12)}" font-size="12" font-weight="700" fill="#B2182B">trend −6.8 mm/yr</text>`;
+  svg.innerHTML = s;
+})();
+
+// Area ranking (example values)
+const ranks = [['Willingdon Island', 78], ['Marine Drive', 64], ['Vypin', 52], ['Fort Kochi', 41], ['Mattancherry', 37], ['Vyttila', 12]];
+document.getElementById('ranks').innerHTML = ranks.map(([n, v]) =>
+  `<div class="rank"><span>${n}</span><div style="background:#F1ECE2;border-radius:3px"><div class="b" style="width:${v}%"></div></div><span class="n">${v}%</span></div>`).join('');
+</script>
+</body>
+</html>

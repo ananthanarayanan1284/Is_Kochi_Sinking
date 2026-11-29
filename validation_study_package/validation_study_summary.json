@@ -1,0 +1,326 @@
+{
+ "study_A": {
+  "new_dates": 56,
+  "pairs": 137,
+  "sigma_upland": 1.3,
+  "pixels_in_both": 85924,
+  "r_pixels": 0.732,
+  "r_named_areas": 0.988,
+  "median_difference": 0.21,
+  "spread_of_difference": 1.17,
+  "persistence": [
+   {
+    "Part 2 class": "sinking > 10",
+    "pixels": 1137,
+    "same class in study A %": 74.2,
+    "chance %": 1.3,
+    "times more likely than chance": 57.0,
+    "same direction %": 96.1,
+    "median Part 2": -12.16,
+    "median study A": -12.21
+   },
+   {
+    "Part 2 class": "sinking 5-10",
+    "pixels": 3870,
+    "same class in study A %": 52.6,
+    "chance %": 3.4,
+    "times more likely than chance": 15.6,
+    "same direction %": 85.5,
+    "median Part 2": -6.54,
+    "median study A": -5.67
+   },
+   {
+    "Part 2 class": "sinking 3-5",
+    "pixels": 5790,
+    "same class in study A %": 35.4,
+    "chance %": 4.7,
+    "times more likely than chance": 7.5,
+    "same direction %": 78.1,
+    "median Part 2": -3.78,
+    "median study A": -2.68
+   },
+   {
+    "Part 2 class": "not significant",
+    "pixels": 73254,
+    "same class in study A %": 96.2,
+    "chance %": 88.3,
+    "times more likely than chance": 1.1,
+    "same direction %": 69.2,
+    "median Part 2": -0.13,
+    "median study A": 0.21
+   },
+   {
+    "Part 2 class": "apparent rising > 3",
+    "pixels": 1873,
+    "same class in study A %": 10.8,
+    "chance %": 2.3,
+    "times more likely than chance": 4.6,
+    "same direction %": 84.0,
+    "median Part 2": 3.56,
+    "median study A": 1.5
+   }
+  ],
+  "height_test": [
+   {
+    "surface height (m)": "0-5",
+    "pixels": 13747,
+    "blue % Part 2": 5.4,
+    "blue % study A": 4.6,
+    "median Part 2": 0.0,
+    "median study A": 0.8
+   },
+   {
+    "surface height (m)": "5-10",
+    "pixels": 32105,
+    "blue % Part 2": 1.8,
+    "blue % study A": 2.9,
+    "median Part 2": -0.34,
+    "median study A": 0.24
+   },
+   {
+    "surface height (m)": "10-20",
+    "pixels": 25633,
+    "blue % Part 2": 1.6,
+    "blue % study A": 1.6,
+    "median Part 2": -0.13,
+    "median study A": 0.25
+   },
+   {
+    "surface height (m)": "20-30",
+    "pixels": 9425,
+    "blue % Part 2": 0.9,
+    "blue % study A": 0.2,
+    "median Part 2": -0.64,
+    "median study A": -0.68
+   },
+   {
+    "surface height (m)": "30-50",
+    "pixels": 4446,
+    "blue % Part 2": 1.1,
+    "blue % study A": 0.1,
+    "median Part 2": -1.26,
+    "median study A": -1.65
+   },
+   {
+    "surface height (m)": "50-+",
+    "pixels": 474,
+    "blue % Part 2": 0.6,
+    "blue % study A": 0.0,
+    "median Part 2": -2.86,
+    "median study A": -3.84
+   }
+  ],
+  "named_areas": [
+   {
+    "area": "Edakochi / Kumbalam",
+    "pixels": 250,
+    "Part 2 median": -11.08,
+    "study A median": -11.75,
+    "difference": -0.67
+   },
+   {
+    "area": "Kumbalangi",
+    "pixels": 290,
+    "Part 2 median": -7.09,
+    "study A median": -6.66,
+    "difference": 0.43
+   },
+   {
+    "area": "Kadavanthra",
+    "pixels": 382,
+    "Part 2 median": -3.96,
+    "study A median": -4.33,
+    "difference": -0.37
+   },
+   {
+    "area": "Thoppumpady / Palluruthy",
+    "pixels": 667,
+    "Part 2 median": -3.68,
+    "study A median": -4.4,
+    "difference": -0.72
+   },
+   {
+    "area": "Ernakulam South",
+    "pixels": 480,
+    "Part 2 median": -3.56,
+    "study A median": -3.76,
+    "difference": -0.2
+   },
+   {
+    "area": "Fort Kochi",
+    "pixels": 369,
+    "Part 2 median": -3.12,
+    "study A median": -2.34,
+    "difference": 0.78
+   },
+   {
+    "area": "Thevara",
+    "pixels": 270,
+    "Part 2 median": -2.74,
+    "study A median": -3.49,
+    "difference": -0.75
+   },
+   {
+    "area": "Vypin (south)",
+    "pixels": 427,
+    "Part 2 median": -2.47,
+    "study A median": -1.67,
+    "difference": 0.8
+   },
+   {
+    "area": "Willingdon Island",
+    "pixels": 617,
+    "Part 2 median": -2.21,
+    "study A median": -2.17,
+    "difference": 0.04
+   },
+   {
+    "area": "Mattancherry",
+    "pixels": 229,
+    "Part 2 median": -2.15,
+    "study A median": -1.63,
+    "difference": 0.52
+   },
+   {
+    "area": "Marine Drive",
+    "pixels": 324,
+    "Part 2 median": -1.16,
+    "study A median": -0.98,
+    "difference": 0.18
+   },
+   {
+    "area": "Vyttila",
+    "pixels": 609,
+    "Part 2 median": -0.6,
+    "study A median": -0.75,
+    "difference": -0.15
+   },
+   {
+    "area": "Edappally",
+    "pixels": 707,
+    "Part 2 median": -0.09,
+    "study A median": 0.41,
+    "difference": 0.5
+   },
+   {
+    "area": "Bolgatty / Mulavukad",
+    "pixels": 71,
+    "Part 2 median": -0.03,
+    "study A median": 0.71,
+    "difference": 0.74
+   },
+   {
+    "area": "Palarivattom",
+    "pixels": 492,
+    "Part 2 median": -0.0,
+    "study A median": 0.17,
+    "difference": 0.17
+   },
+   {
+    "area": "Kakkanad (reference)",
+    "pixels": 1094,
+    "Part 2 median": 0.0,
+    "study A median": -0.0,
+    "difference": -0.0
+   }
+  ],
+  "verdict": [
+   "SINKING only partly repeats - paste the tables to Claude",
+   "BLUE PARTLY REPEATS: check the height test - if blue grows with height it is a height-related atmospheric residual common to both runs, otherwise it may be real"
+  ]
+ },
+ "study_B": {
+  "dates": [
+   "20160104",
+   "20160209",
+   "20160304",
+   "20160515",
+   "20160608",
+   "20160702",
+   "20160726",
+   "20160819",
+   "20160912",
+   "20161006",
+   "20161030",
+   "20161123",
+   "20161217",
+   "20170110",
+   "20170203",
+   "20170311",
+   "20170404",
+   "20170428",
+   "20170522",
+   "20170615",
+   "20170709",
+   "20170802",
+   "20170826",
+   "20170919",
+   "20171013",
+   "20171106",
+   "20171130",
+   "20171224"
+  ],
+  "pairs": 67,
+  "sigma_upland": 2.98,
+  "published": [
+   -21.83,
+   23.61,
+   "mostly negative"
+  ],
+  "airport": [
+   {
+    "our values": "line of sight 2016-2017, straight line (as PS-InSAR reports)",
+    "pixels": 710,
+    "min": -47.07,
+    "p5": -21.05,
+    "median": -6.01,
+    "p95": 9.06,
+    "max": 69.83,
+    "sinking_pct": 79.6,
+    "inside_published_range_pct": 94.2
+   },
+   {
+    "our values": "line of sight 2016-2017, yearly cycle removed",
+    "pixels": 710,
+    "min": -48.79,
+    "p5": -21.22,
+    "median": -5.89,
+    "p95": 8.99,
+    "max": 71.61,
+    "sinking_pct": 79.3,
+    "inside_published_range_pct": 94.6
+   },
+   {
+    "our values": "vertical 2016-2017",
+    "pixels": 710,
+    "min": -63.56,
+    "p5": -28.42,
+    "median": -8.11,
+    "p95": 12.24,
+    "max": 94.33,
+    "sinking_pct": 79.4,
+    "inside_published_range_pct": 90.0
+   },
+   {
+    "our values": "vertical 2017-2024 (Part 2, main result)",
+    "pixels": 1233,
+    "min": -11.29,
+    "p5": -3.41,
+    "median": -0.7,
+    "p95": 1.81,
+    "max": 6.63,
+    "sinking_pct": 73.6,
+    "inside_published_range_pct": 100.0
+   }
+  ],
+  "surfaces": [
+   {
+    "surface": "open ground",
+    "pixels": 710,
+    "median LOS 2016-2017": -6.01,
+    "median LOS, yearly cycle removed": -5.89,
+    "sinking %": 79.6
+   }
+  ]
+ }
+}
